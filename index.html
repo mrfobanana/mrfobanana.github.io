@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>IELTS Band 7.0 Mock Tracker v2</title>
+<title>IELTS Band 7.0 Mock Tracker v3</title>
 <style>
   :root {
     --navy: #0f2942; --blue: #2563eb; --bg: #f1f5f9; --card: #ffffff;
@@ -37,9 +37,13 @@
   .card { background: var(--card); border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,.04); }
   .card-title { font-size: .92rem; font-weight: 700; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-  .mode-bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
-  .mode-btn { flex: 0 0 auto; border: 1px solid var(--border); background: #f8fafc; color: var(--muted); padding: 7px 11px; border-radius: 999px; font-size: .76rem; font-weight: 700; cursor: pointer; }
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .mode-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--muted); padding: 7px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; cursor: pointer; }
   .mode-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
+
+  .sub-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+  .sub-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 4px 9px; border-radius: 8px; font-size: .71rem; font-weight: 700; cursor: pointer; }
+  .sub-btn.active { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
 
   .edit-banner { display: none; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; padding: 9px 11px; border-radius: 10px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; }
   .edit-banner.show { display: flex; }
@@ -51,17 +55,20 @@
   label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
   input, select, textarea { width: 100%; padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .92rem; background: #fff; color: var(--text); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
-  textarea { resize: vertical; min-height: 64px; }
+  textarea { resize: vertical; min-height: 68px; }
 
   .live-preview { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px 6px; margin: 12px 0; text-align: center; }
-  .live-preview.single { grid-template-columns: 1fr 1fr; padding: 12px; }
+  .live-preview.single { grid-template-columns: 1fr 1.2fr; padding: 12px; }
   .lp-lbl { font-size: .68rem; color: var(--muted); font-weight: 600; }
   .lp-val { font-size: 1.08rem; font-weight: 800; margin-top: 2px; color: var(--navy); }
-  .lp-overall { background: #eff6ff; border-radius: 8px; padding: 3px 0; }
+  .lp-overall { background: #eff6ff; border-radius: 8px; padding: 4px 0; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .chip { border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: .74rem; cursor: pointer; }
   .chip.on { background: #dbeafe; border-color: var(--blue); color: #1e40af; font-weight: 600; }
+
+  .sel-tags { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 7px 9px; margin-bottom: 10px; font-size: .72rem; color: var(--muted); }
+  .sel-pill { background: #dbeafe; color: #1e40af; border: none; border-radius: 999px; padding: 3px 8px; font-size: .71rem; font-weight: 600; cursor: pointer; }
 
   .btn { width: 100%; padding: 12px; border: none; border-radius: 12px; font-size: .92rem; font-weight: 700; cursor: pointer; }
   .btn-primary { background: var(--blue); color: #fff; }
@@ -77,6 +84,8 @@
   .b-red { background: var(--red-bg); color: var(--red-tx); }
   .b-gray { background: #e2e8f0; color: #475569; }
 
+  .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .71rem; color: var(--muted); margin-top: 6px; justify-content: center; }
+  .leg-dot { display: inline-block; width: 14px; height: 0; border-top: 2px dashed; vertical-align: middle; margin-right: 4px; }
   .chart-summary { font-size: .76rem; color: var(--muted); background: #f8fafc; padding: 8px 10px; border-radius: 10px; margin-top: 8px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
   .skill-bar-row { margin-bottom: 10px; }
   .sb-top { display: flex; justify-content: space-between; font-size: .8rem; font-weight: 600; margin-bottom: 4px; }
@@ -142,7 +151,7 @@
         <button type="button" class="mode-btn" data-mode="r">Reading</button>
         <button type="button" class="mode-btn" data-mode="w">Writing</button>
         <button type="button" class="mode-btn" data-mode="s">Speaking</button>
-        <button type="button" class="mode-btn" data-mode="all">Full / Gabungan</button>
+        <button type="button" class="mode-btn" data-mode="all">Full Mock</button>
       </div>
 
       <div class="row2">
@@ -195,18 +204,17 @@
 
       <div class="live-preview" id="livePreview"></div>
 
-      <label>Tag Kelemahan Cepat (Ketuk untuk tambah)</label>
-      <div class="chips" id="errorChips">
-        <button type="button" class="chip">Listening Distraktor</button>
-        <button type="button" class="chip">Spelling / Plural</button>
-        <button type="button" class="chip">Part 3 / Part 4</button>
-        <button type="button" class="chip">Reading TFNG</button>
-        <button type="button" class="chip">Matching Headings</button>
-        <button type="button" class="chip">Kehabisan Waktu</button>
-        <button type="button" class="chip">Writing Grammar</button>
-        <button type="button" class="chip">Writing Task Response</button>
-        <button type="button" class="chip">Speaking Fluency</button>
+      <label id="tagLabel">Tag Kelemahan Cepat — Listening (Ketuk untuk tambah)</label>
+      <div class="sub-bar hidden" id="allTagSubBar">
+        <button type="button" class="sub-btn active" data-cat="general">Umum</button>
+        <button type="button" class="sub-btn" data-cat="l">Listening</button>
+        <button type="button" class="sub-btn" data-cat="r">Reading</button>
+        <button type="button" class="sub-btn" data-cat="w">Writing</button>
+        <button type="button" class="sub-btn" data-cat="s">Speaking</button>
       </div>
+      <div class="chips" id="errorChips"></div>
+      <div class="sel-tags hidden" id="selectedTagsBar"></div>
+
       <div class="field">
         <label>Catatan Evaluasi / Error Log</label>
         <textarea id="fNote" placeholder="Contoh: Salah 4 nomor di Part 3 karena terkecoh ralat pembicara..."></textarea>
@@ -226,7 +234,11 @@
         <div>
           <label>Min. Band per Skill</label>
           <select id="sMinSkill">
-            <option value="6">6.0</option><option value="6.5" selected>6.5</option><option value="7">7.0</option>
+            <option value="5">5.0</option>
+            <option value="5.5" selected>5.5</option>
+            <option value="6">6.0</option>
+            <option value="6.5">6.5</option>
+            <option value="7">7.0</option>
           </select>
         </div>
       </div>
@@ -240,7 +252,7 @@
   <!-- TAB 2: STATS & CHART -->
   <section id="tab-stats" class="panel">
     <div class="card">
-      <div class="card-title"><span>Tren Perkembangan Skor</span><span class="badge b-gray" id="chartSub">Target 7.0</span></div>
+      <div class="card-title"><span>Tren Perkembangan Skor</span><span class="badge b-gray" id="chartSub">Target 7.0 • Min 5.5</span></div>
       <div class="mode-bar" id="chartFilterBar">
         <button type="button" class="mode-btn active" data-chart="l">Listening</button>
         <button type="button" class="mode-btn" data-chart="r">Reading</button>
@@ -249,6 +261,7 @@
         <button type="button" class="mode-btn" data-chart="overall">Full Overall</button>
       </div>
       <div id="chartBox"></div>
+      <div id="chartLegend"></div>
       <div id="chartSummary"></div>
     </div>
     <div class="card">
@@ -315,13 +328,52 @@ const L_MAP = [[0,0],[1,1],[2,1.5],[3,2],[4,2.5],[6,3],[8,3.5],[10,4],[13,4.5],[
 const AR_MAP = [[0,0],[1,1],[2,1.5],[3,2],[4,2.5],[6,3],[8,3.5],[10,4],[13,4.5],[15,5],[19,5.5],[23,6],[27,6.5],[30,7],[33,7.5],[35,8],[37,8.5],[39,9]];
 const GT_MAP = [[0,0],[1,1],[2,1.5],[4,2],[6,2.5],[9,3],[12,3.5],[15,4],[19,4.5],[23,5],[27,5.5],[30,6],[32,6.5],[34,7],[36,7.5],[37,8],[39,8.5],[40,9]];
 const SKILL_NAMES = { l: 'Listening', r: 'Reading', w: 'Writing', s: 'Speaking', overall: 'Full Overall' };
+
+const TAG_BANK = {
+  l: [
+    'Distraktor / Ralat', 'Spelling / Plural', 'Word Limit', 'Sinonim / Parafrasa',
+    'Angka / Nama / Tanggal', 'Multiple Choice', 'Map / Diagram',
+    'Part 3 / Part 4', 'Aksen / Tempo Cepat', 'Hilang Fokus / Tertinggal'
+  ],
+  r: [
+    'TFNG / YNNG', 'Matching Headings', 'Matching Info / Fitur', 'Multiple Choice',
+    'Summary / Gap-Fill', 'Parafrasa / Vocab AWL', 'Qualifier (All/Most/Some)',
+    'Passage 3 Sulit', 'Kehabisan Waktu', 'Salah Batas Kata'
+  ],
+  w: [
+    'Task Response / Prompt', 'Task 1 Overview / Data', 'Struktur / PEEL',
+    'Cohesion / Linking', 'Grammar / Tenses', "Copula 'Be' / Preposisi",
+    'Kalimat Kompleks', 'Vocab / Kolokasi', 'Kurang Kata / Waktu', 'Typo / Ejaan CBT'
+  ],
+  s: [
+    'Fluency / Jeda (Hesitation)', 'Coherence / Discourse Markers',
+    'Part 2 (PPF / < 2 Menit)', 'Part 3 (Elaborasi Ide)',
+    'Grammar / Tenses Lisan', 'Vocab / Idiom / Kolokasi',
+    'Pronunciation / Intonasi', 'Tempo Terlalu Cepat', 'Gugup / Blank'
+  ],
+  general: [
+    'Stamina / Lelah Layar CBT', 'Kehabisan Waktu', 'Fokus Turun di Akhir',
+    'Salah Baca Instruksi', 'Panik / Terburu-buru'
+  ]
+};
+
+const PLACEHOLDERS = {
+  l: 'Contoh: Salah 3 nomor di Part 3 karena terkecoh ralat pembicara dan kurang huruf "s" di Part 4...',
+  r: 'Contoh: Passage 1 & 2 lancar, tapi kehabisan waktu di Passage 3 dan ragu di soal Not Given...',
+  w: 'Contoh: Task 1 overview sudah jelas, tapi Task 2 kurang variasi kalimat kompleks & cek tense...',
+  s: 'Contoh: Part 2 baru 1,5 menit sudah kehabisan ide, perlu latihan struktur PPF & discourse markers...',
+  all: 'Contoh: Simulasi penuh 2,5 jam, mulai lelah saat masuk Writing Task 2...'
+};
+
 const KEY = 'ielts_tracker_v1';
 const CFG_KEY = 'ielts_tracker_cfg_v1';
 
 const $ = id => document.getElementById(id);
 let logs = [];
-let cfg = { target: 7.0, minSkill: 6.5, examDate: '' };
+let cfg = { target: 7.0, minSkill: 5.5, examDate: '', v3MinSkillMigrated: false };
 let inputMode = 'l';
+let allTagCat = 'general';
+let selectedTags = new Set();
 let chartMetric = 'l';
 let chartUserPicked = false;
 let histFilter = 'all';
@@ -330,6 +382,11 @@ let editingId = null;
 function loadStorage() {
   try { logs = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { logs = []; }
   try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch {}
+  if (!cfg.v3MinSkillMigrated) {
+    cfg.minSkill = 5.5;
+    cfg.v3MinSkillMigrated = true;
+    saveStorage();
+  }
 }
 function saveStorage() {
   try {
@@ -355,7 +412,7 @@ function esc(s) { return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;',
 function badgeClass(v, lim) {
   if (v === null) return 'b-gray';
   if (v >= lim) return 'b-green';
-  if (v >= lim - 1) return 'b-yellow';
+  if (v >= cfg.minSkill) return 'b-yellow';
   return 'b-red';
 }
 function showToast(msg) {
@@ -373,6 +430,59 @@ function sortedLogsAsc() {
     .map(t => t.x);
 }
 
+function renderSelectedTagsBar() {
+  const bar = $('selectedTagsBar');
+  if (inputMode !== 'all' || selectedTags.size === 0) {
+    bar.classList.add('hidden');
+    bar.innerHTML = '';
+    return;
+  }
+  bar.classList.remove('hidden');
+  bar.innerHTML = '<span>Dipilih:</span>';
+  selectedTags.forEach(tag => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sel-pill';
+    b.textContent = tag + ' ×';
+    b.addEventListener('click', () => {
+      selectedTags.delete(tag);
+      renderErrorChips();
+    });
+    bar.appendChild(b);
+  });
+}
+
+function renderErrorChips() {
+  const box = $('errorChips');
+  const subBar = $('allTagSubBar');
+  const isAll = inputMode === 'all';
+  const list = isAll ? TAG_BANK[allTagCat] : TAG_BANK[inputMode];
+
+  $('tagLabel').textContent = isAll
+    ? 'Tag Kelemahan Cepat — Full Mock (Ketuk untuk tambah)'
+    : `Tag Kelemahan Cepat — ${SKILL_NAMES[inputMode]} (Ketuk untuk tambah)`;
+  subBar.classList.toggle('hidden', !isAll);
+  if (isAll) {
+    subBar.querySelectorAll('.sub-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === allTagCat));
+  }
+
+  box.innerHTML = '';
+  list.forEach(tag => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'chip' + (selectedTags.has(tag) ? ' on' : '');
+    btn.textContent = tag;
+    btn.addEventListener('click', () => {
+      if (selectedTags.has(tag)) selectedTags.delete(tag);
+      else selectedTags.add(tag);
+      btn.classList.toggle('on', selectedTags.has(tag));
+      renderSelectedTagsBar();
+    });
+    box.appendChild(btn);
+  });
+  renderSelectedTagsBar();
+}
+
 function setInputMode(mode) {
   inputMode = mode;
   document.querySelectorAll('#inputModeBar .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.mode === mode));
@@ -381,6 +491,13 @@ function setInputMode(mode) {
   $('wrapW').classList.toggle('hidden', mode !== 'w' && mode !== 'all');
   $('wrapS').classList.toggle('hidden', mode !== 's' && mode !== 'all');
   $('wrapType').classList.toggle('hidden', mode !== 'r' && mode !== 'all');
+  $('fNote').placeholder = PLACEHOLDERS[mode] || PLACEHOLDERS.all;
+
+  if (mode !== 'all') {
+    const allowed = new Set(TAG_BANK[mode]);
+    selectedTags.forEach(t => { if (!allowed.has(t)) selectedTags.delete(t); });
+  }
+  renderErrorChips();
   updateLivePreview();
 }
 
@@ -413,11 +530,23 @@ function updateLivePreview() {
   } else {
     box.classList.add('single');
     const val = d[inputMode];
-    const targetTxt = val === null ? 'Isi skor di atas' :
-      (val >= cfg.target ? `Tercapai (>= ${cfg.target.toFixed(1)})` : `Kurang ${(cfg.target - val).toFixed(1)} ke ${cfg.target.toFixed(1)}`);
+    let targetTxt = 'Isi skor di atas';
+    let txtCol = 'var(--navy)';
+    if (val !== null) {
+      if (val >= cfg.target) {
+        targetTxt = `Tercapai (>= ${cfg.target.toFixed(1)})`;
+        txtCol = '#166534';
+      } else if (val >= cfg.minSkill) {
+        targetTxt = `Min ${cfg.minSkill.toFixed(1)} aman • -${(cfg.target - val).toFixed(1)} ke ${cfg.target.toFixed(1)}`;
+        txtCol = '#92400e';
+      } else {
+        targetTxt = `Di bawah min ${cfg.minSkill.toFixed(1)}`;
+        txtCol = '#991b1b';
+      }
+    }
     box.innerHTML = `
       <div class="lp-overall"><div class="lp-lbl">Band ${SKILL_NAMES[inputMode]}</div><div class="lp-val">${fmt(val)}</div></div>
-      <div style="display:flex;flex-direction:column;justify-content:center"><div class="lp-lbl">Status Target</div><div style="font-size:.82rem;font-weight:700;color:var(--navy);margin-top:3px">${targetTxt}</div></div>`;
+      <div style="display:flex;flex-direction:column;justify-content:center"><div class="lp-lbl">Status Target</div><div style="font-size:.8rem;font-weight:700;color:${txtCol};margin-top:3px">${targetTxt}</div></div>`;
   }
 }
 
@@ -425,7 +554,6 @@ function renderAll() {
   const ordered = sortedLogsAsc();
   const fullLogs = ordered.filter(x => x.overall !== null);
 
-  // Hitung skor terbaru dari masing-masing skill (lintas sesi parsial maupun full)
   const latestPerSkill = { l: null, r: null, w: null, s: null };
   for (const item of ordered) {
     for (const k of ['l', 'r', 'w', 's']) {
@@ -460,9 +588,8 @@ function renderAll() {
   } else {
     $('countdownPill').textContent = `Target: ${cfg.target.toFixed(1)}`;
   }
-  $('chartSub').textContent = `Target ${cfg.target.toFixed(1)}`;
+  $('chartSub').textContent = `Target ${cfg.target.toFixed(1)} • Min ${cfg.minSkill.toFixed(1)}`;
 
-  // Pilih otomatis filter grafik yang memiliki data jika user belum memilih manual
   if (!chartUserPicked) {
     const orderTry = ['overall', 'l', 'r', 'w', 's'];
     const found = orderTry.find(m => ordered.some(x => x[m] !== null && x[m] !== undefined));
@@ -477,11 +604,13 @@ function renderAll() {
 
 function renderChart(ordered) {
   const box = $('chartBox');
+  const legBox = $('chartLegend');
   const sumBox = $('chartSummary');
   const series = ordered.filter(x => x[chartMetric] !== null && x[chartMetric] !== undefined);
 
   if (!series.length) {
     box.innerHTML = `<div class="empty">Belum ada data <b>${SKILL_NAMES[chartMetric]}</b>. Catat skor di tab <b>Input Skor</b> atau pilih skill lain di atas.</div>`;
+    legBox.innerHTML = '';
     sumBox.innerHTML = '';
     return;
   }
@@ -497,7 +626,11 @@ function renderChart(ordered) {
     grid += `<text x="${padL-6}" y="${yp+4}" text-anchor="end" font-size="10" fill="#64748b">${y}.0</text>`;
   }
   const ty = yPos(cfg.target);
+  const my = yPos(cfg.minSkill);
   const targetLine = `<line x1="${padL}" y1="${ty}" x2="${W-padR}" y2="${ty}" stroke="#10b981" stroke-width="1.5" stroke-dasharray="5,4"/>`;
+  const minLine = cfg.minSkill < cfg.target
+    ? `<line x1="${padL}" y1="${my}" x2="${W-padR}" y2="${my}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="3,4"/>`
+    : '';
   const pts = series.map((d, i) => `${xPos(i)},${yPos(d[chartMetric])}`).join(' ');
   const poly = series.length > 1 ? `<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="${pts}"/>` : '';
   const dots = series.map((d, i) => {
@@ -508,7 +641,11 @@ function renderChart(ordered) {
            `<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="9" fill="#64748b">#${i+1}</text>`;
   }).join('');
 
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${grid}${targetLine}${poly}${dots}</svg>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block">${grid}${minLine}${targetLine}${poly}${dots}</svg>`;
+  legBox.innerHTML = `<div class="chart-legend">
+    <span><i class="leg-dot" style="border-color:#10b981"></i>Target ${cfg.target.toFixed(1)}</span>
+    ${cfg.minSkill < cfg.target ? `<span><i class="leg-dot" style="border-color:#f59e0b"></i>Min. Skill ${cfg.minSkill.toFixed(1)}</span>` : ''}
+  </div>`;
 
   const vals = series.map(d => d[chartMetric]);
   const last = vals[vals.length - 1];
@@ -561,7 +698,7 @@ function renderHistory() {
     if (item.overall !== null) {
       const lowSkill = filled.some(k => item[k] < cfg.minSkill);
       stText = item.overall >= cfg.target && !lowSkill ? `Overall ${item.overall.toFixed(1)} (Tercapai)` :
-               item.overall >= cfg.target ? `Overall ${item.overall.toFixed(1)} (Ada < ${cfg.minSkill})` :
+               item.overall >= cfg.target ? `Overall ${item.overall.toFixed(1)} (Ada < ${cfg.minSkill.toFixed(1)})` :
                `Overall ${item.overall.toFixed(1)}`;
       bc = item.overall >= cfg.target && !lowSkill ? 'b-green' : badgeClass(item.overall, cfg.target);
     } else if (filled.length === 1) {
@@ -575,6 +712,7 @@ function renderHistory() {
     }
 
     const editLbl = item.overall === null ? 'Lengkapi' : 'Edit';
+    const safeId = esc(item.id);
     return `<div class="log-item">
       <div class="log-head">
         <div>
@@ -583,8 +721,8 @@ function renderHistory() {
         </div>
         <div style="text-align:right">
           <span class="badge ${bc}">${stText}</span><br>
-          <button class="btn-act btn-edit" onclick="editLog('${item.id}')">${editLbl}</button>
-          <button class="btn-act btn-del" onclick="deleteLog('${item.id}')">Hapus</button>
+          <button class="btn-act btn-edit" onclick="editLog('${safeId}')">${editLbl}</button>
+          <button class="btn-act btn-del" onclick="deleteLog('${safeId}')">Hapus</button>
         </div>
       </div>
       <div class="log-scores">
@@ -600,11 +738,13 @@ function renderHistory() {
 
 function resetForm() {
   editingId = null;
+  selectedTags.clear();
+  allTagCat = 'general';
   $('editBanner').classList.remove('show');
   $('formTitle').textContent = 'Catat Latihan / Mock Test';
   $('btnSave').textContent = 'Simpan Hasil Sesi';
   $('fLRaw').value = ''; $('fRRaw').value = ''; $('fW').value = ''; $('fS').value = ''; $('fNote').value = '';
-  document.querySelectorAll('.chip.on').forEach(c => c.classList.remove('on'));
+  renderErrorChips();
   updateLivePreview();
 }
 
@@ -612,6 +752,8 @@ window.editLog = function(id) {
   const item = logs.find(x => x.id === id);
   if (!item) return;
   editingId = id;
+  selectedTags.clear();
+  allTagCat = 'general';
   $('fDate').value = item.date || new Date().toISOString().slice(0, 10);
   $('fType').value = item.type || 'Academic';
   $('fSource').value = item.source || 'Cambridge 21';
@@ -621,7 +763,6 @@ window.editLog = function(id) {
   $('fW').value = item.w !== null && item.w !== undefined ? String(item.w) : '';
   $('fS').value = item.s !== null && item.s !== undefined ? String(item.s) : '';
   $('fNote').value = item.note || '';
-  document.querySelectorAll('.chip.on').forEach(c => c.classList.remove('on'));
 
   setInputMode('all');
   $('editBannerText').textContent = `Lengkapi / Edit: ${item.source} — ${item.test}`;
@@ -663,6 +804,13 @@ function init() {
     btn.addEventListener('click', () => setInputMode(btn.dataset.mode));
   });
 
+  document.querySelectorAll('#allTagSubBar .sub-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      allTagCat = btn.dataset.cat;
+      renderErrorChips();
+    });
+  });
+
   document.querySelectorAll('#chartFilterBar .mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       chartMetric = btn.dataset.chart;
@@ -688,7 +836,6 @@ function init() {
     saveStorage(); updateLivePreview(); renderAll(); showToast('Target diperbarui');
   }));
 
-  document.querySelectorAll('.chip').forEach(ch => ch.addEventListener('click', () => ch.classList.toggle('on')));
   $('btnCancelEdit').addEventListener('click', resetForm);
 
   $('btnSave').addEventListener('click', () => {
@@ -696,9 +843,19 @@ function init() {
     if (d.l === null && d.r === null && d.w === null && d.s === null) {
       showToast('Isi minimal satu skor terlebih dahulu'); return;
     }
-    const tags = [...document.querySelectorAll('.chip.on')].map(c => c.textContent);
+    const tags = [...selectedTags];
     const noteText = $('fNote').value.trim();
-    const fullNote = [tags.length ? '[' + tags.join(', ') + ']' : '', noteText].filter(Boolean).join(' ');
+    let fullNote = noteText;
+    if (tags.length) {
+      const m = noteText.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
+      if (m) {
+        const existing = m[1].split(',').map(s => s.trim()).filter(Boolean);
+        const merged = [...new Set([...existing, ...tags])];
+        fullNote = `[${merged.join(', ')}]${m[2] ? ' ' + m[2] : ''}`;
+      } else {
+        fullNote = `[${tags.join(', ')}]${noteText ? ' ' + noteText : ''}`;
+      }
+    }
 
     const payload = {
       id: editingId || Date.now().toString(36),
@@ -747,8 +904,14 @@ function init() {
       try {
         const data = JSON.parse(ev.target.result);
         if (Array.isArray(data.logs)) {
-          logs = data.logs; if (data.cfg) cfg = Object.assign(cfg, data.cfg);
-          saveStorage(); renderAll(); showToast('Backup berhasil dipulihkan!');
+          logs = data.logs;
+          if (data.cfg) {
+            cfg = Object.assign(cfg, data.cfg);
+            $('sTarget').value = String(cfg.target);
+            $('sMinSkill').value = String(cfg.minSkill);
+            $('sExamDate').value = cfg.examDate || '';
+          }
+          saveStorage(); updateLivePreview(); renderAll(); showToast('Backup berhasil dipulihkan!');
         } else { showToast('Format file backup tidak valid'); }
       } catch { showToast('Gagal membaca file JSON'); }
     };
