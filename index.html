@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>IELTS Band 7.0 Mock Tracker v4</title>
+<title>IELTS Band 7.0 Mock Tracker v5</title>
 <style>
   :root {
     --navy: #0f2942; --blue: #2563eb; --bg: #f1f5f9; --card: #ffffff;
@@ -45,24 +45,34 @@
   .sub-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 4px 9px; border-radius: 8px; font-size: .71rem; font-weight: 700; cursor: pointer; }
   .sub-btn.active { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
 
-  .edit-banner { display: none; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; padding: 9px 11px; border-radius: 10px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; }
+  .edit-banner { display: none; justify-content: space-between; align-items: center; background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af; padding: 9px 11px; border-radius: 10px; font-size: .78rem; font-weight: 600; margin-bottom: 10px; gap: 8px; }
   .edit-banner.show { display: flex; }
-  .btn-cancel-edit { background: #fff; border: 1px solid #93c5fd; color: #1e40af; border-radius: 8px; padding: 4px 9px; font-size: .74rem; font-weight: 700; cursor: pointer; }
+  .btn-cancel-edit { background: #fff; border: 1px solid #93c5fd; color: #1e40af; border-radius: 8px; padding: 4px 9px; font-size: .74rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
+
+  .merge-box { border-radius: 12px; padding: 10px 11px; margin-bottom: 11px; font-size: .76rem; line-height: 1.4; }
+  .merge-box.m-blue { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+  .merge-box.m-amber { background: #fffbeb; border: 1px solid #fde68a; color: #92400e; }
+  .merge-title { font-weight: 700; margin-bottom: 3px; }
+  .merge-toggles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .m-opt { border: 1px solid #93c5fd; background: #fff; color: #1e40af; padding: 5px 10px; border-radius: 999px; font-size: .72rem; font-weight: 700; cursor: pointer; }
+  .m-opt.on { background: var(--blue); border-color: var(--blue); color: #fff; }
 
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
   .row2 > div { min-width: 0; }
   .field { margin-bottom: 10px; }
   .hidden { display: none !important; }
   label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+  .field-hint { font-weight: 600; color: #1d4ed8; font-size: .7rem; margin-left: 4px; }
   input, select, textarea { width: 100%; padding: 10px 10px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .9rem; background: #fff; color: var(--text); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
   textarea { resize: vertical; min-height: 68px; }
 
   .live-preview { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 12px; padding: 10px 6px; margin: 12px 0; text-align: center; }
-  .live-preview.single { grid-template-columns: 1fr 1.2fr; padding: 12px; }
+  .live-preview.single { grid-template-columns: 1fr 1.3fr; padding: 12px; }
   .lp-lbl { font-size: .68rem; color: var(--muted); font-weight: 600; }
   .lp-val { font-size: 1.08rem; font-weight: 800; margin-top: 2px; color: var(--navy); }
   .lp-overall { background: #eff6ff; border-radius: 8px; padding: 4px 0; }
+  .lp-sub { font-size: .71rem; color: #1d4ed8; font-weight: 600; margin-top: 3px; }
 
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .chip { border: 1px solid var(--border); background: #f8fafc; color: var(--text); border-radius: 999px; padding: 5px 10px; font-size: .74rem; cursor: pointer; }
@@ -75,11 +85,8 @@
   .btn-primary { background: var(--blue); color: #fff; }
   .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   .btn-sec { background: #e2e8f0; color: var(--navy); padding: 10px; font-size: .82rem; }
-  .btn-act { background: transparent; border: none; font-size: .76rem; font-weight: 700; cursor: pointer; padding: 4px 6px; }
-  .btn-edit { color: var(--blue); }
-  .btn-del { color: #dc2626; }
 
-  .badge { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: .74rem; font-weight: 700; }
+  .badge { display: inline-block; padding: 3px 8px; border-radius: 8px; font-size: .73rem; font-weight: 700; }
   .b-green { background: var(--green-bg); color: var(--green-tx); }
   .b-yellow { background: var(--yellow-bg); color: var(--yellow-tx); }
   .b-red { background: var(--red-bg); color: var(--red-tx); }
@@ -87,6 +94,10 @@
   .type-pill { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: .68rem; font-weight: 700; }
   .tp-ac { background: #e0f2fe; color: #0369a1; }
   .tp-gt { background: #f3e8ff; color: #7e22ce; }
+  .att-pill { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: .68rem; font-weight: 700; background: #e2e8f0; color: #334155; }
+  .delta-up { background: #dcfce7; color: #166534; }
+  .delta-dn { background: #fee2e2; color: #991b1b; }
+  .delta-eq { background: #f1f5f9; color: #475569; }
 
   .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .71rem; color: var(--muted); margin-top: 6px; justify-content: center; }
   .leg-dot { display: inline-block; width: 14px; height: 0; border-top: 2px dashed; vertical-align: middle; margin-right: 4px; }
@@ -99,20 +110,30 @@
 
   .log-item { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff; }
   .log-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .log-meta { font-size: .74rem; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .log-title { font-size: .92rem; font-weight: 700; color: var(--text); }
+  .log-meta { font-size: .73rem; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
   .log-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
-  .ls-box { background: #f8fafc; border-radius: 8px; padding: 6px 4px; opacity: .5; }
+  .ls-box { background: #f8fafc; border-radius: 8px; padding: 6px 4px; opacity: .52; }
   .ls-box.has-val { opacity: 1; background: #eff6ff; }
-  .ls-k { font-size: .68rem; color: var(--muted); }
-  .ls-v { font-size: .92rem; font-weight: 800; color: var(--navy); }
-  .log-note { margin-top: 8px; font-size: .78rem; color: #334155; background: #f8fafc; padding: 8px; border-radius: 8px; line-height: 1.4; }
+  .ls-k { font-size: .67rem; color: var(--muted); }
+  .ls-v { font-size: .92rem; font-weight: 800; color: var(--navy); margin-top: 1px; }
+  .ls-d { font-size: .63rem; color: #64748b; margin-top: 2px; }
+  .log-note { margin-top: 8px; font-size: .77rem; color: #334155; background: #f8fafc; padding: 8px; border-radius: 8px; line-height: 1.45; white-space: pre-line; }
+  .log-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; padding-top: 9px; border-top: 1px solid #f1f5f9; }
+  .btn-main-act { border: none; border-radius: 8px; padding: 6px 11px; font-size: .74rem; font-weight: 700; cursor: pointer; }
+  .btn-complete { background: #dbeafe; color: #1d4ed8; }
+  .btn-retry { background: #f1f5f9; color: var(--navy); }
+  .act-right { display: flex; gap: 10px; align-items: center; }
+  .btn-act { background: transparent; border: none; font-size: .75rem; font-weight: 700; cursor: pointer; padding: 4px 2px; }
+  .btn-edit { color: var(--muted); }
+  .btn-del { color: #dc2626; }
 
   table { width: 100%; border-collapse: collapse; font-size: .8rem; }
   th, td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--border); }
   th { background: #f8fafc; color: var(--navy); font-weight: 700; }
   .col-active { background: #eff6ff; color: #1e40af; font-weight: 700; }
   .empty { text-align: center; color: var(--muted); padding: 22px 12px; font-size: .84rem; line-height: 1.45; }
-  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .82rem; font-weight: 600; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .82rem; font-weight: 600; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); max-width: 90%; text-align: center; }
 </style>
 </head>
 <body>
@@ -125,7 +146,7 @@
     <div class="hero-grid">
       <div class="hero-box"><div class="hero-val" id="hLatest">-</div><div class="hero-lbl" id="hLatestLbl">Est. Band Terkini</div></div>
       <div class="hero-box"><div class="hero-val" id="hBest">-</div><div class="hero-lbl" id="hBestLbl">Skor Tertinggi</div></div>
-      <div class="hero-box"><div class="hero-val" id="hCount">0</div><div class="hero-lbl">Total Sesi</div></div>
+      <div class="hero-box"><div class="hero-val" id="hCount">0</div><div class="hero-lbl" id="hCountLbl">Total Paket</div></div>
     </div>
     <div class="prog-wrap">
       <div class="prog-info"><span>Baseline 5.5</span><span id="progText">Menuju Target 7.0</span></div>
@@ -146,7 +167,7 @@
       <div class="card-title"><span id="formTitle">Catat Latihan / Mock Test</span></div>
 
       <div class="edit-banner" id="editBanner">
-        <span id="editBannerText">Mode Edit / Lengkapi Tes</span>
+        <span id="editBannerText">Mode Edit Catatan</span>
         <button type="button" class="btn-cancel-edit" id="btnCancelEdit">Batal</button>
       </div>
 
@@ -190,26 +211,36 @@
         </div>
       </div>
 
+      <!-- STATUS PENYATUAN SET SOAL -->
+      <div class="merge-box hidden" id="mergeBox">
+        <div class="merge-title" id="mergeTitle"></div>
+        <div id="mergeDesc"></div>
+        <div class="merge-toggles hidden" id="mergeToggleBar">
+          <button type="button" class="m-opt on" id="btnModeMerge">Gabung ke Percobaan #1</button>
+          <button type="button" class="m-opt" id="btnModeNew">Mulai Percobaan #2 (Baru)</button>
+        </div>
+      </div>
+
       <div class="field" id="wrapL">
-        <label>Listening Benar (0–40)</label>
+        <label>Listening Benar (0–40)<span class="field-hint" id="hintL"></span></label>
         <input type="number" id="fLRaw" min="0" max="40" inputmode="numeric" placeholder="Contoh: 30">
       </div>
       <div class="field" id="wrapR">
-        <label id="lblReading">Reading Benar (0–40) — Academic</label>
+        <label><span id="lblReading">Reading Benar (0–40) — Academic</span><span class="field-hint" id="hintR"></span></label>
         <input type="number" id="fRRaw" min="0" max="40" inputmode="numeric" placeholder="Contoh: 28">
       </div>
       <div class="field" id="wrapW">
-        <label>Writing Band</label>
+        <label>Writing Band<span class="field-hint" id="hintW"></span></label>
         <select id="fW"></select>
       </div>
       <div class="field" id="wrapS">
-        <label>Speaking Band</label>
+        <label>Speaking Band<span class="field-hint" id="hintS"></span></label>
         <select id="fS"></select>
       </div>
 
       <div class="live-preview" id="livePreview"></div>
 
-      <label id="tagLabel">Tag Kelemahan Cepat — Listening (Ketuk untuk tambah)</label>
+      <label id="tagLabel">Tag Kelemahan Cepat — Listening (Academic)</label>
       <div class="sub-bar hidden" id="allTagSubBar">
         <button type="button" class="sub-btn active" data-cat="general">Umum</button>
         <button type="button" class="sub-btn" data-cat="l">Listening</button>
@@ -300,11 +331,12 @@
 
     <div class="mode-bar" id="histFilterBar">
       <button type="button" class="mode-btn active" data-hf="all">Semua</button>
+      <button type="button" class="mode-btn" data-hf="incomplete">Belum Lengkap</button>
+      <button type="button" class="mode-btn" data-hf="full">Lengkap (4/4)</button>
       <button type="button" class="mode-btn" data-hf="l">Listening</button>
       <button type="button" class="mode-btn" data-hf="r">Reading</button>
       <button type="button" class="mode-btn" data-hf="w">Writing</button>
       <button type="button" class="mode-btn" data-hf="s">Speaking</button>
-      <button type="button" class="mode-btn" data-hf="full">Full Mock</button>
     </div>
     <div class="sub-bar" id="histTypeBar" style="margin-bottom:10px">
       <button type="button" class="sub-btn active" data-ht="all">Semua Jenis</button>
@@ -346,7 +378,10 @@
 const L_MAP = [[0,0],[1,1],[2,1.5],[3,2],[4,2.5],[6,3],[8,3.5],[10,4],[13,4.5],[16,5],[18,5.5],[23,6],[26,6.5],[30,7],[32,7.5],[35,8],[37,8.5],[39,9]];
 const AR_MAP = [[0,0],[1,1],[2,1.5],[3,2],[4,2.5],[6,3],[8,3.5],[10,4],[13,4.5],[15,5],[19,5.5],[23,6],[27,6.5],[30,7],[33,7.5],[35,8],[37,8.5],[39,9]];
 const GT_MAP = [[0,0],[1,1],[2,1.5],[4,2],[6,2.5],[9,3],[12,3.5],[15,4],[19,4.5],[23,5],[27,5.5],[30,6],[32,6.5],[34,7],[36,7.5],[37,8],[39,8.5],[40,9]];
+const SKILLS = ['l', 'r', 'w', 's'];
 const SKILL_NAMES = { l: 'Listening', r: 'Reading', w: 'Writing', s: 'Speaking', overall: 'Full Overall' };
+const SKILL_SHORT = { l: 'L', r: 'R', w: 'W', s: 'S' };
+const MONTHS_ID = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
 
 function getTagsFor(cat, type) {
   const isGT = type === 'General Training';
@@ -408,7 +443,7 @@ const CFG_KEY = 'ielts_tracker_cfg_v1';
 
 const $ = id => document.getElementById(id);
 let logs = [];
-let cfg = { target: 7.0, minSkill: 5.5, examDate: '', defaultType: 'Academic', v3MinSkillMigrated: false };
+let cfg = { target: 7.0, minSkill: 5.5, examDate: '', defaultType: 'Academic', v3MinSkillMigrated: false, v5Consolidated: false };
 let inputMode = 'l';
 let allTagCat = 'general';
 let selectedTags = new Set();
@@ -417,23 +452,47 @@ let chartUserPicked = false;
 let histFilter = 'all';
 let histTypeFilter = 'all';
 let editingId = null;
+let forceNewAttempt = false;
+let preferredMergeId = null;
+let mergedOnUpgrade = false;
 
-function loadStorage() {
-  try { logs = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { logs = []; }
-  try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch {}
-  if (!cfg.v3MinSkillMigrated) {
-    cfg.minSkill = 5.5;
-    cfg.v3MinSkillMigrated = true;
-    saveStorage();
-  }
-  if (cfg.defaultType !== 'General Training') cfg.defaultType = 'Academic';
+function makeSetKey(source, test, type) {
+  return `${source || ''}||${test || ''}||${type || 'Academic'}`;
 }
-function saveStorage() {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(logs));
-    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-  } catch {}
+function filledSkillsOf(item) {
+  return SKILLS.filter(k => item[k] !== null && item[k] !== undefined);
 }
+function maxDateStr(...dates) {
+  const valid = dates.filter(d => typeof d === 'string' && d.length >= 10);
+  return valid.length ? valid.sort()[valid.length - 1] : '';
+}
+function fmtDateID(iso) {
+  if (!iso || iso.length < 10) return iso || '-';
+  const parts = iso.slice(0, 10).split('-');
+  const m = Number(parts[1]) - 1;
+  return `${Number(parts[2])} ${MONTHS_ID[m] || parts[1]} ${parts[0]}`;
+}
+function shortDate(iso) {
+  if (!iso || iso.length < 10) return '';
+  return iso.slice(8, 10) + '/' + iso.slice(5, 7);
+}
+function getSkillDate(item, k) {
+  return (item.skillDates && item.skillDates[k]) || item.date || '';
+}
+function hasSkillPrefix(txt) {
+  return /^(Listening|Reading|Writing|Speaking|Full Mock):/i.test((txt || '').trim());
+}
+function mergeNotes(oldNote, newNote, oldSkills, newSkills) {
+  const a = (oldNote || '').trim();
+  const b = (newNote || '').trim();
+  if (!b) return a;
+  const labelFor = list => list.length === 1 ? SKILL_NAMES[list[0]] : 'Full Mock';
+  if (!a) return newSkills.length === 1 && !hasSkillPrefix(b) ? `${labelFor(newSkills)}: ${b}` : b;
+  const aOut = (!hasSkillPrefix(a) && oldSkills.length === 1) ? `${labelFor(oldSkills)}: ${a}` : a;
+  const bOut = (!hasSkillPrefix(b) && newSkills.length === 1) ? `${labelFor(newSkills)}: ${b}` : b;
+  return `${aOut}\n${bOut}`;
+}
+
 function lookupBand(raw, map) {
   if (raw === '' || raw === null || raw === undefined) return null;
   const n = Number(raw);
@@ -457,17 +516,249 @@ function badgeClass(v, lim) {
 }
 function showToast(msg) {
   const t = $('toast'); t.textContent = msg; t.style.display = 'block';
-  clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = 'none', 2300);
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.style.display = 'none', 2600);
 }
 function populateBandSelect(el) {
   let html = '<option value="">-- Pilih Band --</option>';
   for (let b = 4.0; b <= 9.0; b += 0.5) html += `<option value="${b}">${b.toFixed(1)}</option>`;
   el.innerHTML = html;
 }
-function sortedLogsAsc() {
-  return logs.map((x, idx) => ({ x, idx }))
+
+function ensureSchema(list) {
+  const attBySet = {};
+  return list.map(raw => {
+    const item = Object.assign({}, raw);
+    item.type = item.type === 'General Training' ? 'General Training' : 'Academic';
+    const key = makeSetKey(item.source, item.test, item.type);
+    if (!item.attempt || item.attempt < 1) {
+      attBySet[key] = (attBySet[key] || 0) + 1;
+      item.attempt = attBySet[key];
+    } else {
+      attBySet[key] = Math.max(attBySet[key] || 0, item.attempt);
+    }
+    const sd = Object.assign({}, item.skillDates || {});
+    SKILLS.forEach(k => {
+      if (item[k] !== null && item[k] !== undefined) {
+        if (!sd[k]) sd[k] = item.date || '';
+      } else {
+        item[k] = null;
+        delete sd[k];
+      }
+    });
+    item.skillDates = sd;
+    item.date = maxDateStr(item.date, ...Object.values(sd)) || item.date || '';
+    item.overall = calcOverall(item.l, item.r, item.w, item.s);
+    return item;
+  });
+}
+
+function consolidateLegacyLogs(rawLogs) {
+  const ordered = rawLogs.map((x, idx) => ({ x, idx }))
     .sort((a, b) => (a.x.date || '').localeCompare(b.x.date || '') || a.idx - b.idx)
     .map(t => t.x);
+
+  const merged = [];
+  const maxAttBySet = {};
+
+  for (const raw of ordered) {
+    const rec = Object.assign({}, raw);
+    rec.type = rec.type === 'General Training' ? 'General Training' : 'Academic';
+    SKILLS.forEach(k => { if (rec[k] === undefined) rec[k] = null; });
+    const recSkills = filledSkillsOf(rec);
+    const key = makeSetKey(rec.source, rec.test, rec.type);
+
+    const target = [...merged].reverse().find(m =>
+      makeSetKey(m.source, m.test, m.type) === key &&
+      m.overall === null &&
+      recSkills.length > 0 &&
+      recSkills.every(k => m[k] === null)
+    );
+
+    if (target) {
+      const prevSkills = filledSkillsOf(target);
+      target.skillDates = target.skillDates || {};
+      recSkills.forEach(k => {
+        target[k] = rec[k];
+        if (k === 'l') target.lRaw = rec.lRaw ?? '';
+        if (k === 'r') target.rRaw = rec.rRaw ?? '';
+        target.skillDates[k] = (rec.skillDates && rec.skillDates[k]) || rec.date || '';
+      });
+      target.date = maxDateStr(target.date, rec.date, ...Object.values(target.skillDates));
+      target.note = mergeNotes(target.note, rec.note, prevSkills, recSkills);
+      target.overall = calcOverall(target.l, target.r, target.w, target.s);
+    } else {
+      const nextAtt = (maxAttBySet[key] || 0) + 1;
+      maxAttBySet[key] = nextAtt;
+      const sd = {};
+      recSkills.forEach(k => { sd[k] = (rec.skillDates && rec.skillDates[k]) || rec.date || ''; });
+      merged.push({
+        id: rec.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 5)),
+        attempt: nextAtt,
+        date: maxDateStr(rec.date, ...Object.values(sd)) || rec.date || '',
+        skillDates: sd,
+        source: rec.source || 'Cambridge 21',
+        test: rec.test || 'Test 1',
+        type: rec.type,
+        lRaw: rec.lRaw ?? '',
+        rRaw: rec.rRaw ?? '',
+        l: rec.l,
+        r: rec.r,
+        w: rec.w,
+        s: rec.s,
+        overall: calcOverall(rec.l, rec.r, rec.w, rec.s),
+        note: rec.note || ''
+      });
+    }
+  }
+  return merged;
+}
+
+function loadStorage() {
+  try { logs = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { logs = []; }
+  try { cfg = Object.assign(cfg, JSON.parse(localStorage.getItem(CFG_KEY) || '{}')); } catch {}
+  let changed = false;
+  if (!cfg.v3MinSkillMigrated) {
+    cfg.minSkill = 5.5;
+    cfg.v3MinSkillMigrated = true;
+    changed = true;
+  }
+  if (cfg.defaultType !== 'General Training') cfg.defaultType = 'Academic';
+  if (!cfg.v5Consolidated) {
+    const before = logs.length;
+    logs = consolidateLegacyLogs(logs);
+    if (logs.length < before) mergedOnUpgrade = true;
+    cfg.v5Consolidated = true;
+    changed = true;
+  } else {
+    logs = ensureSchema(logs);
+  }
+  if (changed) saveStorage();
+}
+
+function saveStorage() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(logs));
+    localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+  } catch {}
+}
+
+function sortedLogsAsc() {
+  return logs.map((x, idx) => ({ x, idx }))
+    .sort((a, b) => (a.x.date || '').localeCompare(b.x.date || '') || (a.x.attempt || 1) - (b.x.attempt || 1) || a.idx - b.idx)
+    .map(t => t.x);
+}
+
+function getFormScores() {
+  const type = $('fType').value;
+  const useL = inputMode === 'l' || inputMode === 'all';
+  const useR = inputMode === 'r' || inputMode === 'all';
+  const useW = inputMode === 'w' || inputMode === 'all';
+  const useS = inputMode === 's' || inputMode === 'all';
+  const lRaw = useL ? $('fLRaw').value.trim() : '';
+  const rRaw = useR ? $('fRRaw').value.trim() : '';
+  const l = useL ? lookupBand(lRaw, L_MAP) : null;
+  const r = useR ? lookupBand(rRaw, type === 'General Training' ? GT_MAP : AR_MAP) : null;
+  const w = (useW && $('fW').value !== '') ? Number($('fW').value) : null;
+  const s = (useS && $('fS').value !== '') ? Number($('fS').value) : null;
+  return { type, lRaw, rRaw, l, r, w, s, overall: calcOverall(l, r, w, s) };
+}
+
+function computeSavePlan() {
+  if (editingId) return { action: 'edit', targetId: editingId };
+  const key = makeSetKey($('fSource').value, $('fTest').value, $('fType').value);
+  const sameSet = logs.filter(x => makeSetKey(x.source, x.test, x.type) === key)
+    .sort((a, b) => (a.attempt || 1) - (b.attempt || 1));
+
+  if (!sameSet.length) {
+    return { action: 'new', reason: 'first', attempt: 1, sameSet, openAttempt: null, overlapSkills: [], canMerge: false };
+  }
+
+  const nextAttempt = Math.max(...sameSet.map(x => x.attempt || 1)) + 1;
+  let openAttempt = null;
+  if (preferredMergeId) {
+    openAttempt = sameSet.find(x => x.id === preferredMergeId && x.overall === null) || null;
+  }
+  if (!openAttempt) {
+    openAttempt = [...sameSet].reverse().find(x => x.overall === null) || null;
+  }
+
+  const d = getFormScores();
+  const checkSkills = inputMode === 'all' ? SKILLS.filter(k => d[k] !== null) : [inputMode];
+  const overlapSkills = openAttempt ? checkSkills.filter(k => openAttempt[k] !== null) : [];
+
+  if (!openAttempt) {
+    return { action: 'new', reason: 'completed', attempt: nextAttempt, sameSet, lastAttempt: sameSet[sameSet.length - 1], openAttempt: null, overlapSkills: [], canMerge: false };
+  }
+  if (overlapSkills.length > 0) {
+    return { action: 'new', reason: 'overlap', attempt: nextAttempt, sameSet, openAttempt, overlapSkills, canMerge: false };
+  }
+  if (forceNewAttempt) {
+    return { action: 'new', reason: 'user_choice', attempt: nextAttempt, sameSet, openAttempt, overlapSkills: [], canMerge: true };
+  }
+  return { action: 'merge', reason: 'auto_merge', attempt: openAttempt.attempt, nextAttempt, targetId: openAttempt.id, sameSet, openAttempt, overlapSkills: [], canMerge: true };
+}
+
+function updateMergeUI() {
+  const box = $('mergeBox');
+  const toggleBar = $('mergeToggleBar');
+  ['L', 'R', 'W', 'S'].forEach(c => $('hint' + c).textContent = '');
+
+  if (editingId) {
+    box.classList.add('hidden');
+    $('btnSave').textContent = 'Perbarui Catatan';
+    return;
+  }
+
+  const plan = computeSavePlan();
+  const setLabel = `${$('fSource').value} — ${$('fTest').value} (${$('fType').value})`;
+
+  if (plan.reason === 'first') {
+    box.classList.add('hidden');
+    $('btnSave').textContent = 'Simpan Hasil Sesi';
+    return;
+  }
+
+  box.classList.remove('hidden');
+
+  if (plan.canMerge && plan.openAttempt) {
+    const oa = plan.openAttempt;
+    const done = filledSkillsOf(oa).map(k => `${SKILL_SHORT[k]} ${oa[k].toFixed(1)}`).join(', ');
+    const miss = SKILLS.filter(k => oa[k] === null).map(k => SKILL_NAMES[k]).join(', ');
+    box.className = 'merge-box ' + (plan.action === 'merge' ? 'm-blue' : 'm-amber');
+    $('mergeTitle').textContent = plan.action === 'merge'
+      ? `Akan digabung ke Percobaan #${oa.attempt}`
+      : `Mode Percobaan Baru (#${plan.attempt}) — Hasil #${oa.attempt} Aman`;
+    $('mergeDesc').textContent = `${setLabel} sudah punya: ${done}. Kurang: ${miss}.`;
+    toggleBar.classList.remove('hidden');
+    $('btnModeMerge').textContent = `Gabung ke Percobaan #${oa.attempt}`;
+    $('btnModeNew').textContent = `Mulai Percobaan #${plan.action === 'merge' ? plan.nextAttempt : plan.attempt} (Baru)`;
+    $('btnModeMerge').classList.toggle('on', plan.action === 'merge');
+    $('btnModeNew').classList.toggle('on', plan.action === 'new');
+    $('btnSave').textContent = plan.action === 'merge'
+      ? `Gabungkan ke Percobaan #${oa.attempt}`
+      : `Simpan sebagai Percobaan #${plan.attempt}`;
+
+    if (plan.action === 'merge' && inputMode === 'all') {
+      SKILLS.forEach(k => {
+        if (oa[k] !== null) $('hint' + SKILL_SHORT[k]).textContent = `(sudah terisi di #${oa.attempt}: ${oa[k].toFixed(1)})`;
+      });
+    }
+    return;
+  }
+
+  box.className = 'merge-box m-amber';
+  toggleBar.classList.add('hidden');
+  if (plan.reason === 'completed') {
+    const la = plan.lastAttempt;
+    $('mergeTitle').textContent = `Percobaan #${la.attempt} Sudah Lengkap (Overall ${fmt(la.overall)})`;
+    $('mergeDesc').textContent = `Agar hasil lama tidak tertumpuk, skor ini otomatis disimpan sebagai Percobaan #${plan.attempt} (Baru).`;
+  } else if (plan.reason === 'overlap') {
+    const oa = plan.openAttempt;
+    const ovTxt = plan.overlapSkills.map(k => `${SKILL_NAMES[k]} (${oa[k].toFixed(1)})`).join(', ');
+    $('mergeTitle').textContent = `Hasil Lama Aman — Otomatis Jadi Percobaan #${plan.attempt}`;
+    $('mergeDesc').textContent = `Sesi ${ovTxt} sudah terisi di Percobaan #${oa.attempt}. Skor ini disimpan sebagai percobaan baru (gunakan tombol Edit di Riwayat jika ingin memperbaiki typo lama).`;
+  }
+  $('btnSave').textContent = `Simpan sebagai Percobaan #${plan.attempt}`;
 }
 
 function syncTypeUI() {
@@ -482,7 +773,7 @@ function syncTypeUI() {
 function pruneSelectedTags() {
   const type = $('fType').value;
   const allowed = inputMode === 'all'
-    ? new Set(['general', 'l', 'r', 'w', 's'].flatMap(c => getTagsFor(c, type)))
+    ? new Set(['general', ...SKILLS].flatMap(c => getTagsFor(c, type)))
     : new Set(getTagsFor(inputMode, type));
   selectedTags.forEach(t => { if (!allowed.has(t)) selectedTags.delete(t); });
 }
@@ -551,47 +842,46 @@ function setInputMode(mode) {
   syncTypeUI();
   pruneSelectedTags();
   renderErrorChips();
+  updateMergeUI();
   updateLivePreview();
 }
 
-function onTypeChange() {
+function onSetSelectorChange() {
+  if (!editingId) {
+    forceNewAttempt = false;
+    preferredMergeId = null;
+  }
   syncTypeUI();
   pruneSelectedTags();
   renderErrorChips();
+  updateMergeUI();
   updateLivePreview();
-}
-
-function getFormScores() {
-  const type = $('fType').value;
-  const useL = inputMode === 'l' || inputMode === 'all';
-  const useR = inputMode === 'r' || inputMode === 'all';
-  const useW = inputMode === 'w' || inputMode === 'all';
-  const useS = inputMode === 's' || inputMode === 'all';
-  const lRaw = useL ? $('fLRaw').value.trim() : '';
-  const rRaw = useR ? $('fRRaw').value.trim() : '';
-  const l = useL ? lookupBand(lRaw, L_MAP) : null;
-  const r = useR ? lookupBand(rRaw, type === 'General Training' ? GT_MAP : AR_MAP) : null;
-  const w = (useW && $('fW').value !== '') ? Number($('fW').value) : null;
-  const s = (useS && $('fS').value !== '') ? Number($('fS').value) : null;
-  return { type, lRaw, rRaw, l, r, w, s, overall: calcOverall(l, r, w, s) };
 }
 
 function updateLivePreview() {
   const d = getFormScores();
+  const plan = computeSavePlan();
   const box = $('livePreview');
+
   if (inputMode === 'all') {
     box.classList.remove('single');
+    const effL = (plan.action === 'merge' && d.l === null) ? plan.openAttempt.l : d.l;
+    const effR = (plan.action === 'merge' && d.r === null) ? plan.openAttempt.r : d.r;
+    const effW = (plan.action === 'merge' && d.w === null) ? plan.openAttempt.w : d.w;
+    const effS = (plan.action === 'merge' && d.s === null) ? plan.openAttempt.s : d.s;
+    const effO = calcOverall(effL, effR, effW, effS);
     box.innerHTML = `
-      <div><div class="lp-lbl">L Band</div><div class="lp-val">${fmt(d.l)}</div></div>
-      <div><div class="lp-lbl">R Band</div><div class="lp-val">${fmt(d.r)}</div></div>
-      <div><div class="lp-lbl">W Band</div><div class="lp-val">${fmt(d.w)}</div></div>
-      <div><div class="lp-lbl">S Band</div><div class="lp-val">${fmt(d.s)}</div></div>
-      <div class="lp-overall"><div class="lp-lbl">Overall</div><div class="lp-val">${fmt(d.overall)}</div></div>`;
+      <div><div class="lp-lbl">L Band</div><div class="lp-val">${fmt(effL)}</div></div>
+      <div><div class="lp-lbl">R Band</div><div class="lp-val">${fmt(effR)}</div></div>
+      <div><div class="lp-lbl">W Band</div><div class="lp-val">${fmt(effW)}</div></div>
+      <div><div class="lp-lbl">S Band</div><div class="lp-val">${fmt(effS)}</div></div>
+      <div class="lp-overall"><div class="lp-lbl">Overall</div><div class="lp-val">${fmt(effO)}</div></div>`;
   } else {
     box.classList.add('single');
     const val = d[inputMode];
     let targetTxt = 'Isi skor di atas';
     let txtCol = 'var(--navy)';
+    let subLine = '';
     if (val !== null) {
       if (val >= cfg.target) {
         targetTxt = `Tercapai (>= ${cfg.target.toFixed(1)})`;
@@ -603,25 +893,43 @@ function updateLivePreview() {
         targetTxt = `Di bawah min ${cfg.minSkill.toFixed(1)}`;
         txtCol = '#991b1b';
       }
+      if (plan.action === 'merge' && plan.openAttempt) {
+        const sim = Object.assign({}, plan.openAttempt, { [inputMode]: val });
+        const simO = calcOverall(sim.l, sim.r, sim.w, sim.s);
+        const cnt = filledSkillsOf(sim).length;
+        subLine = simO !== null
+          ? `<div class="lp-sub">Gabung #${plan.attempt} → Lengkap 4/4 • Overall ${simO.toFixed(1)}</div>`
+          : `<div class="lp-sub">Gabung #${plan.attempt} → ${cnt}/4 sesi terisi</div>`;
+      }
     }
     box.innerHTML = `
       <div class="lp-overall"><div class="lp-lbl">Band ${SKILL_NAMES[inputMode]}</div><div class="lp-val">${fmt(val)}</div></div>
-      <div style="display:flex;flex-direction:column;justify-content:center"><div class="lp-lbl">Status Target</div><div style="font-size:.8rem;font-weight:700;color:${txtCol};margin-top:3px">${targetTxt}</div></div>`;
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <div class="lp-lbl">Status Target</div>
+        <div style="font-size:.8rem;font-weight:700;color:${txtCol};margin-top:3px">${targetTxt}</div>
+        ${subLine}
+      </div>`;
   }
+}
+
+function getLatestPerSkill() {
+  const latest = { l: null, r: null, w: null, s: null };
+  SKILLS.forEach(k => {
+    const list = logs.map((x, idx) => ({ x, idx }))
+      .filter(t => t.x[k] !== null && t.x[k] !== undefined)
+      .sort((a, b) => getSkillDate(a.x, k).localeCompare(getSkillDate(b.x, k)) || (a.x.attempt || 1) - (b.x.attempt || 1) || a.idx - b.idx);
+    if (list.length) latest[k] = list[list.length - 1].x[k];
+  });
+  return latest;
 }
 
 function renderAll() {
   const ordered = sortedLogsAsc();
   const fullLogs = ordered.filter(x => x.overall !== null);
-
-  const latestPerSkill = { l: null, r: null, w: null, s: null };
-  for (const item of ordered) {
-    for (const k of ['l', 'r', 'w', 's']) {
-      if (item[k] !== null && item[k] !== undefined) latestPerSkill[k] = item[k];
-    }
-  }
+  const latestPerSkill = getLatestPerSkill();
   const availVals = Object.values(latestPerSkill).filter(v => v !== null);
   const estBand = availVals.length ? roundHalf(availVals.reduce((a, b) => a + b, 0) / availVals.length) : null;
+  const totalSessions = logs.reduce((acc, x) => acc + filledSkillsOf(x).length, 0);
 
   $('hLatest').textContent = fmt(estBand);
   $('hLatestLbl').textContent = availVals.length === 4 ? 'Est. Overall (4/4)' :
@@ -631,11 +939,12 @@ function renderAll() {
     $('hBest').textContent = fmt(Math.max(...fullLogs.map(x => x.overall)));
     $('hBestLbl').textContent = 'Overall Tertinggi';
   } else {
-    const allSingle = logs.flatMap(x => [x.l, x.r, x.w, x.s]).filter(v => v !== null && v !== undefined);
+    const allSingle = logs.flatMap(x => SKILLS.map(k => x[k])).filter(v => v !== null && v !== undefined);
     $('hBest').textContent = allSingle.length ? fmt(Math.max(...allSingle)) : '-';
     $('hBestLbl').textContent = 'Skor Tertinggi';
   }
   $('hCount').textContent = logs.length;
+  $('hCountLbl').textContent = logs.length ? `Paket (${totalSessions} Sesi)` : 'Total Paket';
 
   const pct = estBand === null ? 0 : Math.max(0, Math.min(100, ((estBand - 5.5) / Math.max(0.5, cfg.target - 5.5)) * 100));
   $('progFill').style.width = pct + '%';
@@ -652,21 +961,31 @@ function renderAll() {
 
   if (!chartUserPicked) {
     const orderTry = ['overall', 'l', 'r', 'w', 's'];
-    const found = orderTry.find(m => ordered.some(x => x[m] !== null && x[m] !== undefined));
+    const found = orderTry.find(m => logs.some(x => x[m] !== null && x[m] !== undefined));
     if (found) chartMetric = found;
   }
   document.querySelectorAll('#chartFilterBar .mode-btn').forEach(b => b.classList.toggle('active', b.dataset.chart === chartMetric));
 
-  renderChart(ordered);
+  renderChart();
   renderSkills(latestPerSkill);
   renderHistory();
+  updateMergeUI();
+  updateLivePreview();
 }
 
-function renderChart(ordered) {
+function renderChart() {
   const box = $('chartBox');
   const legBox = $('chartLegend');
   const sumBox = $('chartSummary');
-  const series = ordered.filter(x => x[chartMetric] !== null && x[chartMetric] !== undefined);
+
+  const series = logs.map((x, idx) => ({ x, idx }))
+    .filter(t => t.x[chartMetric] !== null && t.x[chartMetric] !== undefined)
+    .sort((a, b) => {
+      const da = chartMetric === 'overall' ? (a.x.date || '') : getSkillDate(a.x, chartMetric);
+      const db = chartMetric === 'overall' ? (b.x.date || '') : getSkillDate(b.x, chartMetric);
+      return da.localeCompare(db) || (a.x.attempt || 1) - (b.x.attempt || 1) || a.idx - b.idx;
+    })
+    .map(t => t.x);
 
   if (!series.length) {
     box.innerHTML = `<div class="empty">Belum ada data <b>${SKILL_NAMES[chartMetric]}</b>. Catat skor di tab <b>Input Skor</b> atau pilih skill lain di atas.</div>`;
@@ -741,11 +1060,18 @@ function renderSkills(latestPerSkill) {
 
 function renderHistory() {
   const wrap = $('historyList');
+  const setCounts = {};
+  logs.forEach(x => {
+    const k = makeSetKey(x.source, x.test, x.type);
+    setCounts[k] = (setCounts[k] || 0) + 1;
+  });
+
   const filtered = sortedLogsAsc().reverse().filter(item => {
     const itemType = item.type || 'Academic';
     if (histTypeFilter !== 'all' && itemType !== histTypeFilter) return false;
     if (histFilter === 'all') return true;
     if (histFilter === 'full') return item.overall !== null;
+    if (histFilter === 'incomplete') return item.overall === null;
     return item[histFilter] !== null && item[histFilter] !== undefined;
   });
 
@@ -756,9 +1082,14 @@ function renderHistory() {
 
   wrap.innerHTML = filtered.map(item => {
     const itemType = item.type || 'Academic';
-    const filled = ['l', 'r', 'w', 's'].filter(k => item[k] !== null && item[k] !== undefined);
+    const key = makeSetKey(item.source, item.test, itemType);
+    const att = item.attempt || 1;
+    const showAtt = (setCounts[key] || 1) > 1 || att > 1;
+    const filled = filledSkillsOf(item);
+    const isComplete = item.overall !== null;
+
     let stText = '', bc = 'b-gray';
-    if (item.overall !== null) {
+    if (isComplete) {
       const lowSkill = filled.some(k => item[k] < cfg.minSkill);
       stText = item.overall >= cfg.target && !lowSkill ? `Overall ${item.overall.toFixed(1)} (Tercapai)` :
                item.overall >= cfg.target ? `Overall ${item.overall.toFixed(1)} (Ada < ${cfg.minSkill.toFixed(1)})` :
@@ -766,60 +1097,135 @@ function renderHistory() {
       bc = item.overall >= cfg.target && !lowSkill ? 'b-green' : badgeClass(item.overall, cfg.target);
     } else if (filled.length === 1) {
       const k = filled[0];
-      stText = `${SKILL_NAMES[k]} ${item[k].toFixed(1)}`;
+      stText = `${SKILL_NAMES[k]} ${item[k].toFixed(1)} (1/4)`;
       bc = badgeClass(item[k], cfg.target);
     } else {
       const avgP = roundHalf(filled.reduce((a, k) => a + item[k], 0) / filled.length);
-      stText = `${filled.length} Sesi • Avg ${avgP.toFixed(1)}`;
+      stText = `${filled.length}/4 Sesi • Avg ${avgP.toFixed(1)}`;
       bc = badgeClass(avgP, cfg.target);
     }
 
-    const editLbl = item.overall === null ? 'Lengkapi' : 'Edit';
+    // Bandingkan Overall dengan percobaan sebelumnya dari set yang sama (jika keduanya lengkap)
+    let deltaPill = '';
+    if (isComplete && att > 1) {
+      const prevs = logs.filter(x => makeSetKey(x.source, x.test, x.type) === key && (x.attempt || 1) < att && x.overall !== null)
+        .sort((a, b) => (b.attempt || 1) - (a.attempt || 1));
+      if (prevs.length) {
+        const prev = prevs[0];
+        const diff = Math.round((item.overall - prev.overall) * 10) / 10;
+        const cls = diff > 0 ? 'delta-up' : (diff < 0 ? 'delta-dn' : 'delta-eq');
+        const txt = diff > 0 ? `▲ +${diff.toFixed(1)} vs #${prev.attempt}` :
+                    diff < 0 ? `▼ ${diff.toFixed(1)} vs #${prev.attempt}` : `= Sama vs #${prev.attempt}`;
+        deltaPill = `<span class="type-pill ${cls}">${txt}</span>`;
+      }
+    }
+
+    const uniqDates = new Set(filled.map(k => getSkillDate(item, k)).filter(Boolean));
+    const dateLabel = isComplete
+      ? `Selesai: ${fmtDateID(item.date)}`
+      : (uniqDates.size > 1 ? `Terakhir: ${fmtDateID(item.date)}` : fmtDateID(item.date));
+
     const safeId = esc(item.id);
+    const lDate = item.l !== null ? `<div class="ls-d">${shortDate(getSkillDate(item, 'l'))}</div>` : '';
+    const rDate = item.r !== null ? `<div class="ls-d">${shortDate(getSkillDate(item, 'r'))}</div>` : '';
+    const wDate = item.w !== null ? `<div class="ls-d">${shortDate(getSkillDate(item, 'w'))}</div>` : '';
+    const sDate = item.s !== null ? `<div class="ls-d">${shortDate(getSkillDate(item, 's'))}</div>` : '';
+
+    const mainBtn = isComplete
+      ? `<button class="btn-main-act btn-retry" onclick="startRetry('${safeId}')">↻ Ulangi Set (#${att + 1})</button>`
+      : `<button class="btn-main-act btn-complete" onclick="completeLog('${safeId}')">+ Lengkapi Sesi</button>`;
+
     return `<div class="log-item">
       <div class="log-head">
         <div>
-          <b>${esc(item.source)} — ${esc(item.test)}</b>
+          <div class="log-title">${esc(item.source)} — ${esc(item.test)}</div>
           <div class="log-meta">
-            <span>${esc(item.date)}</span>
+            <span>${esc(dateLabel)}</span>
             <span class="type-pill ${itemType === 'General Training' ? 'tp-gt' : 'tp-ac'}">${esc(itemType)}</span>
+            ${showAtt ? `<span class="att-pill">Percobaan #${att}</span>` : ''}
+            ${deltaPill}
           </div>
         </div>
-        <div style="text-align:right">
-          <span class="badge ${bc}">${stText}</span><br>
-          <button class="btn-act btn-edit" onclick="editLog('${safeId}')">${editLbl}</button>
-          <button class="btn-act btn-del" onclick="deleteLog('${safeId}')">Hapus</button>
+        <div style="text-align:right;flex-shrink:0">
+          <span class="badge ${bc}">${stText}</span>
         </div>
       </div>
       <div class="log-scores">
-        <div class="ls-box ${item.l!==null?'has-val':''}"><div class="ls-k">L ${item.lRaw!==''&&item.lRaw!==undefined?'('+item.lRaw+'/40)':''}</div><div class="ls-v">${fmt(item.l)}</div></div>
-        <div class="ls-box ${item.r!==null?'has-val':''}"><div class="ls-k">R ${item.rRaw!==''&&item.rRaw!==undefined?'('+item.rRaw+'/40)':''}</div><div class="ls-v">${fmt(item.r)}</div></div>
-        <div class="ls-box ${item.w!==null?'has-val':''}"><div class="ls-k">Writing</div><div class="ls-v">${fmt(item.w)}</div></div>
-        <div class="ls-box ${item.s!==null?'has-val':''}"><div class="ls-k">Speaking</div><div class="ls-v">${fmt(item.s)}</div></div>
+        <div class="ls-box ${item.l!==null?'has-val':''}"><div class="ls-k">L ${item.lRaw!==''&&item.lRaw!==undefined?'('+item.lRaw+'/40)':''}</div><div class="ls-v">${fmt(item.l)}</div>${lDate}</div>
+        <div class="ls-box ${item.r!==null?'has-val':''}"><div class="ls-k">R ${item.rRaw!==''&&item.rRaw!==undefined?'('+item.rRaw+'/40)':''}</div><div class="ls-v">${fmt(item.r)}</div>${rDate}</div>
+        <div class="ls-box ${item.w!==null?'has-val':''}"><div class="ls-k">Writing</div><div class="ls-v">${fmt(item.w)}</div>${wDate}</div>
+        <div class="ls-box ${item.s!==null?'has-val':''}"><div class="ls-k">Speaking</div><div class="ls-v">${fmt(item.s)}</div>${sDate}</div>
       </div>
-      ${item.note ? `<div class="log-note"><b>Evaluasi:</b> ${esc(item.note)}</div>` : ''}
+      ${item.note ? `<div class="log-note"><b>Evaluasi:</b>\n${esc(item.note)}</div>` : ''}
+      <div class="log-actions">
+        ${mainBtn}
+        <div class="act-right">
+          <button class="btn-act btn-edit" onclick="editLog('${safeId}')">Edit</button>
+          <button class="btn-act btn-del" onclick="deleteLog('${safeId}')">Hapus</button>
+        </div>
+      </div>
     </div>`;
   }).join('');
 }
 
-function resetForm() {
+function switchToInputTab() {
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'input'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-input'));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function resetForm(keepType = false) {
   editingId = null;
+  forceNewAttempt = false;
+  preferredMergeId = null;
   selectedTags.clear();
   allTagCat = 'general';
   $('editBanner').classList.remove('show');
   $('formTitle').textContent = 'Catat Latihan / Mock Test';
-  $('btnSave').textContent = 'Simpan Hasil Sesi';
-  $('fType').value = cfg.defaultType || 'Academic';
+  $('fDate').value = new Date().toISOString().slice(0, 10);
+  if (!keepType) $('fType').value = cfg.defaultType || 'Academic';
   $('fLRaw').value = ''; $('fRRaw').value = ''; $('fW').value = ''; $('fS').value = ''; $('fNote').value = '';
   syncTypeUI();
   renderErrorChips();
+  updateMergeUI();
   updateLivePreview();
 }
+
+window.completeLog = function(id) {
+  const item = logs.find(x => x.id === id);
+  if (!item) return;
+  resetForm(true);
+  $('fSource').value = item.source || 'Cambridge 21';
+  $('fTest').value = item.test || 'Test 1';
+  $('fType').value = item.type || 'Academic';
+  preferredMergeId = item.id;
+  forceNewAttempt = false;
+  const firstMissing = SKILLS.find(k => item[k] === null) || 'all';
+  setInputMode(firstMissing);
+  switchToInputTab();
+  showToast(`Melengkapi ${item.source} — ${item.test} (Percobaan #${item.attempt || 1})`);
+};
+
+window.startRetry = function(id) {
+  const item = logs.find(x => x.id === id);
+  if (!item) return;
+  resetForm(true);
+  $('fSource').value = item.source || 'Cambridge 21';
+  $('fTest').value = item.test || 'Test 1';
+  $('fType').value = item.type || 'Academic';
+  forceNewAttempt = true;
+  preferredMergeId = null;
+  setInputMode('l');
+  switchToInputTab();
+  showToast(`Memulai percobaan baru untuk ${item.source} — ${item.test}`);
+};
 
 window.editLog = function(id) {
   const item = logs.find(x => x.id === id);
   if (!item) return;
   editingId = id;
+  forceNewAttempt = false;
+  preferredMergeId = null;
   selectedTags.clear();
   allTagCat = 'general';
   $('fDate').value = item.date || new Date().toISOString().slice(0, 10);
@@ -833,18 +1239,14 @@ window.editLog = function(id) {
   $('fNote').value = item.note || '';
 
   setInputMode('all');
-  $('editBannerText').textContent = `Lengkapi / Edit: ${item.source} — ${item.test}`;
+  $('editBannerText').textContent = `Edit: ${item.source} — ${item.test} (Percobaan #${item.attempt || 1})`;
   $('editBanner').classList.add('show');
-  $('formTitle').textContent = 'Edit / Lengkapi Paket Tes';
-  $('btnSave').textContent = 'Perbarui Catatan';
-
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === 'input'));
-  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-input'));
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  $('formTitle').textContent = 'Edit Catatan Paket Tes';
+  switchToInputTab();
 };
 
 window.deleteLog = function(id) {
-  if (!confirm('Hapus catatan sesi ini?')) return;
+  if (!confirm('Hapus catatan paket tes ini?')) return;
   logs = logs.filter(x => x.id !== id);
   if (editingId === id) resetForm();
   saveStorage(); renderAll(); showToast('Catatan dihapus');
@@ -881,12 +1283,23 @@ function init() {
     });
   });
 
+  $('btnModeMerge').addEventListener('click', () => {
+    forceNewAttempt = false;
+    updateMergeUI();
+    updateLivePreview();
+  });
+  $('btnModeNew').addEventListener('click', () => {
+    forceNewAttempt = true;
+    updateMergeUI();
+    updateLivePreview();
+  });
+
   document.querySelectorAll('#chartFilterBar .mode-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       chartMetric = btn.dataset.chart;
       chartUserPicked = true;
       document.querySelectorAll('#chartFilterBar .mode-btn').forEach(b => b.classList.toggle('active', b === btn));
-      renderChart(sortedLogsAsc());
+      renderChart();
     });
   });
 
@@ -906,11 +1319,11 @@ function init() {
     });
   });
 
-  $('fType').addEventListener('change', onTypeChange);
-  ['fLRaw', 'fRRaw'].forEach(id => $(id).addEventListener('input', updateLivePreview));
+  ['fType', 'fSource', 'fTest'].forEach(id => $(id).addEventListener('change', onSetSelectorChange));
+  ['fLRaw', 'fRRaw'].forEach(id => $(id).addEventListener('input', () => { updateMergeUI(); updateLivePreview(); }));
   ['fW', 'fS'].forEach(id => {
-    $(id).addEventListener('change', updateLivePreview);
-    $(id).addEventListener('input', updateLivePreview);
+    $(id).addEventListener('change', () => { updateMergeUI(); updateLivePreview(); });
+    $(id).addEventListener('input', () => { updateMergeUI(); updateLivePreview(); });
   });
 
   ['sTarget', 'sMinSkill', 'sDefaultType', 'sExamDate'].forEach(id => $(id).addEventListener('change', () => {
@@ -921,7 +1334,7 @@ function init() {
     saveStorage();
     if (!editingId) {
       $('fType').value = cfg.defaultType;
-      onTypeChange();
+      onSetSelectorChange();
     } else {
       updateLivePreview();
     }
@@ -929,13 +1342,16 @@ function init() {
     showToast('Pengaturan diperbarui');
   }));
 
-  $('btnCancelEdit').addEventListener('click', resetForm);
+  $('btnCancelEdit').addEventListener('click', () => resetForm());
 
   $('btnSave').addEventListener('click', () => {
     const d = getFormScores();
-    if (d.l === null && d.r === null && d.w === null && d.s === null) {
+    const enteredSkills = SKILLS.filter(k => d[k] !== null);
+    if (!enteredSkills.length) {
       showToast('Isi minimal satu skor terlebih dahulu'); return;
     }
+
+    const formDate = $('fDate').value || new Date().toISOString().slice(0, 10);
     const tags = [...selectedTags];
     const noteText = $('fNote').value.trim();
     let fullNote = noteText;
@@ -943,42 +1359,103 @@ function init() {
       const m = noteText.match(/^\[([^\]]+)\]\s*([\s\S]*)$/);
       if (m) {
         const existing = m[1].split(',').map(s => s.trim()).filter(Boolean);
-        const merged = [...new Set([...existing, ...tags])];
-        fullNote = `[${merged.join(', ')}]${m[2] ? ' ' + m[2] : ''}`;
+        const mergedTags = [...new Set([...existing, ...tags])];
+        fullNote = `[${mergedTags.join(', ')}]${m[2] ? ' ' + m[2] : ''}`;
       } else {
         fullNote = `[${tags.join(', ')}]${noteText ? ' ' + noteText : ''}`;
       }
     }
 
-    const payload = {
-      id: editingId || Date.now().toString(36),
-      date: $('fDate').value || new Date().toISOString().slice(0, 10),
-      source: $('fSource').value,
-      test: $('fTest').value,
-      type: d.type, lRaw: d.lRaw, rRaw: d.rRaw, l: d.l, r: d.r, w: d.w, s: d.s,
-      overall: d.overall,
-      note: fullNote
-    };
+    const plan = computeSavePlan();
 
     if (editingId) {
       const idx = logs.findIndex(x => x.id === editingId);
-      if (idx !== -1) logs[idx] = payload;
+      if (idx !== -1) {
+        const orig = logs[idx];
+        const sd = Object.assign({}, orig.skillDates || {});
+        SKILLS.forEach(k => {
+          if (d[k] !== null) {
+            if (!sd[k]) sd[k] = formDate;
+          } else {
+            delete sd[k];
+          }
+        });
+        const dateChanged = formDate !== orig.date;
+        if (dateChanged && enteredSkills.length === 1) sd[enteredSkills[0]] = formDate;
+        const finalDate = dateChanged ? formDate : (maxDateStr(...Object.values(sd)) || formDate);
+
+        logs[idx] = {
+          id: orig.id,
+          attempt: orig.attempt || 1,
+          date: finalDate,
+          skillDates: sd,
+          source: $('fSource').value,
+          test: $('fTest').value,
+          type: d.type,
+          lRaw: d.lRaw, rRaw: d.rRaw, l: d.l, r: d.r, w: d.w, s: d.s,
+          overall: d.overall,
+          note: fullNote
+        };
+      }
+      saveStorage(); resetForm(); renderAll();
       showToast('Catatan berhasil diperbarui!');
-    } else {
-      logs.push(payload);
-      showToast('Hasil sesi berhasil disimpan!');
+      return;
     }
 
-    saveStorage();
-    resetForm();
-    renderAll();
+    if (plan.action === 'merge') {
+      const target = logs.find(x => x.id === plan.targetId);
+      if (target) {
+        const oldSkills = filledSkillsOf(target);
+        target.skillDates = target.skillDates || {};
+        enteredSkills.forEach(k => {
+          target[k] = d[k];
+          if (k === 'l') target.lRaw = d.lRaw;
+          if (k === 'r') target.rRaw = d.rRaw;
+          target.skillDates[k] = formDate;
+        });
+        target.date = maxDateStr(target.date, formDate, ...Object.values(target.skillDates));
+        target.overall = calcOverall(target.l, target.r, target.w, target.s);
+        target.note = mergeNotes(target.note, fullNote, oldSkills, enteredSkills);
+
+        const msg = target.overall !== null
+          ? `Set lengkap 4/4! Overall ${target.overall.toFixed(1)}`
+          : `Digabung ke Percobaan #${target.attempt} (${filledSkillsOf(target).length}/4 sesi)`;
+        saveStorage(); resetForm(); renderAll();
+        showToast(msg);
+        return;
+      }
+    }
+
+    const sd = {};
+    enteredSkills.forEach(k => { sd[k] = formDate; });
+    logs.push({
+      id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+      attempt: plan.attempt || 1,
+      date: formDate,
+      skillDates: sd,
+      source: $('fSource').value,
+      test: $('fTest').value,
+      type: d.type,
+      lRaw: d.lRaw, rRaw: d.rRaw, l: d.l, r: d.r, w: d.w, s: d.s,
+      overall: d.overall,
+      note: fullNote
+    });
+    const newMsg = (plan.attempt || 1) > 1
+      ? `Disimpan sebagai Percobaan #${plan.attempt} (hasil lama aman)!`
+      : 'Hasil sesi berhasil disimpan!';
+    saveStorage(); resetForm(); renderAll();
+    showToast(newMsg);
   });
 
   $('btnCsv').addEventListener('click', () => {
     if (!logs.length) { showToast('Belum ada data untuk diekspor'); return; }
-    const head = ['Tanggal','Sumber','Test','Jenis Tes','L Raw','L Band','R Raw','R Band','Writing','Speaking','Overall','Catatan'];
-    const csvEsc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const rows = sortedLogsAsc().map(x => [x.date, x.source, x.test, x.type || 'Academic', x.lRaw, x.l ?? '', x.rRaw, x.r ?? '', x.w ?? '', x.s ?? '', x.overall ?? '', x.note].map(csvEsc).join(','));
+    const head = ['Tanggal Terakhir','Sumber','Test','Jenis Tes','Percobaan','Status','L Raw','L Band','R Raw','R Band','Writing','Speaking','Overall','Catatan'];
+    const csvEsc = v => '"' + String(v ?? '').replace(/\r?\n/g, ' | ').replace(/"/g, '""') + '"';
+    const rows = sortedLogsAsc().map(x => {
+      const cnt = filledSkillsOf(x).length;
+      const st = x.overall !== null ? 'Lengkap (4/4)' : `Belum Lengkap (${cnt}/4)`;
+      return [x.date, x.source, x.test, x.type || 'Academic', '#' + (x.attempt || 1), st, x.lRaw, x.l ?? '', x.rRaw, x.r ?? '', x.w ?? '', x.s ?? '', x.overall ?? '', x.note].map(csvEsc).join(',');
+    });
     const blob = new Blob(['\uFEFF' + head.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'IELTS_Mock_Tracker.csv'; a.click();
     showToast('File Excel (.csv) diunduh');
@@ -997,9 +1474,10 @@ function init() {
       try {
         const data = JSON.parse(ev.target.result);
         if (Array.isArray(data.logs)) {
-          logs = data.logs;
+          const isLegacy = data.logs.some(x => !x.attempt);
+          logs = isLegacy ? consolidateLegacyLogs(data.logs) : ensureSchema(data.logs);
           if (data.cfg) {
-            cfg = Object.assign(cfg, data.cfg);
+            cfg = Object.assign(cfg, data.cfg, { v5Consolidated: true });
             if (cfg.defaultType !== 'General Training') cfg.defaultType = 'Academic';
             $('sTarget').value = String(cfg.target);
             $('sMinSkill').value = String(cfg.minSkill);
@@ -1007,7 +1485,7 @@ function init() {
             $('sExamDate').value = cfg.examDate || '';
             if (!editingId) $('fType').value = cfg.defaultType;
           }
-          saveStorage(); syncTypeUI(); renderErrorChips(); updateLivePreview(); renderAll();
+          saveStorage(); syncTypeUI(); renderErrorChips(); renderAll();
           showToast('Backup berhasil dipulihkan!');
         } else { showToast('Format file backup tidak valid'); }
       } catch { showToast('Gagal membaca file JSON'); }
@@ -1017,6 +1495,7 @@ function init() {
 
   setInputMode('l');
   renderAll();
+  if (mergedOnUpgrade) showToast('Riwayat set soal yang sama otomatis disatukan!');
 }
 init();
 </script>
