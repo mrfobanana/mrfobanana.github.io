@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>IELTS Band 7.0 Mock Tracker v3</title>
+<title>IELTS Band 7.0 Mock Tracker v4</title>
 <style>
   :root {
     --navy: #0f2942; --blue: #2563eb; --bg: #f1f5f9; --card: #ffffff;
@@ -37,7 +37,7 @@
   .card { background: var(--card); border-radius: 16px; padding: 15px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,.04); }
   .card-title { font-size: .92rem; font-weight: 700; margin-bottom: 12px; color: var(--navy); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 
-  .mode-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .mode-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .mode-btn { border: 1px solid var(--border); background: #f8fafc; color: var(--muted); padding: 7px 10px; border-radius: 999px; font-size: .75rem; font-weight: 700; cursor: pointer; }
   .mode-btn.active { background: var(--blue); border-color: var(--blue); color: #fff; }
 
@@ -50,10 +50,11 @@
   .btn-cancel-edit { background: #fff; border: 1px solid #93c5fd; color: #1e40af; border-radius: 8px; padding: 4px 9px; font-size: .74rem; font-weight: 700; cursor: pointer; }
 
   .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .row2 > div { min-width: 0; }
   .field { margin-bottom: 10px; }
   .hidden { display: none !important; }
   label { display: block; font-size: .75rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-  input, select, textarea { width: 100%; padding: 10px 11px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .92rem; background: #fff; color: var(--text); }
+  input, select, textarea { width: 100%; padding: 10px 10px; border: 1.5px solid var(--border); border-radius: 10px; font-size: .9rem; background: #fff; color: var(--text); }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--blue); }
   textarea { resize: vertical; min-height: 68px; }
 
@@ -83,6 +84,9 @@
   .b-yellow { background: var(--yellow-bg); color: var(--yellow-tx); }
   .b-red { background: var(--red-bg); color: var(--red-tx); }
   .b-gray { background: #e2e8f0; color: #475569; }
+  .type-pill { display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: .68rem; font-weight: 700; }
+  .tp-ac { background: #e0f2fe; color: #0369a1; }
+  .tp-gt { background: #f3e8ff; color: #7e22ce; }
 
   .chart-legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: .71rem; color: var(--muted); margin-top: 6px; justify-content: center; }
   .leg-dot { display: inline-block; width: 14px; height: 0; border-top: 2px dashed; vertical-align: middle; margin-right: 4px; }
@@ -95,7 +99,7 @@
 
   .log-item { border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: #fff; }
   .log-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-  .log-meta { font-size: .74rem; color: var(--muted); margin-top: 2px; }
+  .log-meta { font-size: .74rem; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .log-scores { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; text-align: center; }
   .ls-box { background: #f8fafc; border-radius: 8px; padding: 6px 4px; opacity: .5; }
   .ls-box.has-val { opacity: 1; background: #eff6ff; }
@@ -106,6 +110,7 @@
   table { width: 100%; border-collapse: collapse; font-size: .8rem; }
   th, td { padding: 7px 6px; text-align: center; border-bottom: 1px solid var(--border); }
   th { background: #f8fafc; color: var(--navy); font-weight: 700; }
+  .col-active { background: #eff6ff; color: #1e40af; font-weight: 700; }
   .empty { text-align: center; color: var(--muted); padding: 22px 12px; font-size: .84rem; line-height: 1.45; }
   .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: .82rem; font-weight: 600; display: none; z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 </style>
@@ -190,7 +195,7 @@
         <input type="number" id="fLRaw" min="0" max="40" inputmode="numeric" placeholder="Contoh: 30">
       </div>
       <div class="field" id="wrapR">
-        <label>Reading Benar (0–40)</label>
+        <label id="lblReading">Reading Benar (0–40) — Academic</label>
         <input type="number" id="fRRaw" min="0" max="40" inputmode="numeric" placeholder="Contoh: 28">
       </div>
       <div class="field" id="wrapW">
@@ -217,7 +222,7 @@
 
       <div class="field">
         <label>Catatan Evaluasi / Error Log</label>
-        <textarea id="fNote" placeholder="Contoh: Salah 4 nomor di Part 3 karena terkecoh ralat pembicara..."></textarea>
+        <textarea id="fNote" placeholder="Contoh: Salah 3 nomor di Part 3 karena terkecoh ralat pembicara..."></textarea>
       </div>
       <button class="btn btn-primary" id="btnSave">Simpan Hasil Sesi</button>
     </div>
@@ -242,9 +247,18 @@
           </select>
         </div>
       </div>
-      <div class="field" style="margin-bottom:0">
-        <label>Perkiraan Tanggal Ujian (Untuk Hitung Mundur)</label>
-        <input type="date" id="sExamDate">
+      <div class="row2" style="margin-bottom:0">
+        <div>
+          <label>Jenis Tes Default</label>
+          <select id="sDefaultType">
+            <option value="Academic">Academic</option>
+            <option value="General Training">General Training</option>
+          </select>
+        </div>
+        <div>
+          <label>Perkiraan Tgl Ujian</label>
+          <input type="date" id="sExamDate">
+        </div>
       </div>
     </div>
   </section>
@@ -292,6 +306,11 @@
       <button type="button" class="mode-btn" data-hf="s">Speaking</button>
       <button type="button" class="mode-btn" data-hf="full">Full Mock</button>
     </div>
+    <div class="sub-bar" id="histTypeBar" style="margin-bottom:10px">
+      <button type="button" class="sub-btn active" data-ht="all">Semua Jenis</button>
+      <button type="button" class="sub-btn" data-ht="Academic">Academic</button>
+      <button type="button" class="sub-btn" data-ht="General Training">General Training</button>
+    </div>
     <div id="historyList"></div>
   </section>
 
@@ -299,24 +318,24 @@
   <section id="tab-ref" class="panel">
     <div class="card">
       <div class="card-title">Tabel Estimasi Konversi Skor (0–40)</div>
-      <table>
-        <thead><tr><th>Band</th><th>Listening</th><th>Acad. Read</th><th>GT Read</th></tr></thead>
+      <table id="refTable">
+        <thead><tr><th>Band</th><th>Listening</th><th class="col-ac">Acad. Read</th><th class="col-gt">GT Read</th></tr></thead>
         <tbody>
-          <tr><td><b>9.0</b></td><td>39–40</td><td>39–40</td><td>40</td></tr>
-          <tr><td><b>8.5</b></td><td>37–38</td><td>37–38</td><td>39</td></tr>
-          <tr><td><b>8.0</b></td><td>35–36</td><td>35–36</td><td>37–38</td></tr>
-          <tr><td><b>7.5</b></td><td>32–34</td><td>33–34</td><td>36</td></tr>
-          <tr><td><b>7.0</b></td><td>30–31</td><td>30–32</td><td>34–35</td></tr>
-          <tr><td><b>6.5</b></td><td>26–29</td><td>27–29</td><td>32–33</td></tr>
-          <tr><td><b>6.0</b></td><td>23–25</td><td>23–26</td><td>30–31</td></tr>
-          <tr><td><b>5.5</b></td><td>18–22</td><td>19–22</td><td>27–29</td></tr>
-          <tr><td><b>5.0</b></td><td>16–17</td><td>15–18</td><td>23–26</td></tr>
-          <tr><td><b>4.5</b></td><td>13–15</td><td>13–14</td><td>19–22</td></tr>
-          <tr><td><b>4.0</b></td><td>10–12</td><td>10–12</td><td>15–18</td></tr>
+          <tr><td><b>9.0</b></td><td>39–40</td><td class="col-ac">39–40</td><td class="col-gt">40</td></tr>
+          <tr><td><b>8.5</b></td><td>37–38</td><td class="col-ac">37–38</td><td class="col-gt">39</td></tr>
+          <tr><td><b>8.0</b></td><td>35–36</td><td class="col-ac">35–36</td><td class="col-gt">37–38</td></tr>
+          <tr><td><b>7.5</b></td><td>32–34</td><td class="col-ac">33–34</td><td class="col-gt">36</td></tr>
+          <tr><td><b>7.0</b></td><td>30–31</td><td class="col-ac">30–32</td><td class="col-gt">34–35</td></tr>
+          <tr><td><b>6.5</b></td><td>26–29</td><td class="col-ac">27–29</td><td class="col-gt">32–33</td></tr>
+          <tr><td><b>6.0</b></td><td>23–25</td><td class="col-ac">23–26</td><td class="col-gt">30–31</td></tr>
+          <tr><td><b>5.5</b></td><td>18–22</td><td class="col-ac">19–22</td><td class="col-gt">27–29</td></tr>
+          <tr><td><b>5.0</b></td><td>16–17</td><td class="col-ac">15–18</td><td class="col-gt">23–26</td></tr>
+          <tr><td><b>4.5</b></td><td>13–15</td><td class="col-ac">13–14</td><td class="col-gt">19–22</td></tr>
+          <tr><td><b>4.0</b></td><td>10–12</td><td class="col-ac">10–12</td><td class="col-gt">15–18</td></tr>
         </tbody>
       </table>
       <p style="font-size:.75rem;color:var(--muted);margin-top:10px;line-height:1.45">
-        Pembulatan Overall: rata-rata 4 skill berakhiran .25 naik ke .5, berakhiran .75 naik ke angka bulat berikutnya.
+        Listening memakai konversi yang sama untuk Academic &amp; General Training, sedangkan Reading berbeda (kolom tersorot biru mengikuti Jenis Tes yang aktif). Pembulatan Overall: rata-rata berakhiran .25 naik ke .5, berakhiran .75 naik ke angka bulat berikutnya.
       </p>
     </div>
   </section>
@@ -329,54 +348,74 @@ const AR_MAP = [[0,0],[1,1],[2,1.5],[3,2],[4,2.5],[6,3],[8,3.5],[10,4],[13,4.5],
 const GT_MAP = [[0,0],[1,1],[2,1.5],[4,2],[6,2.5],[9,3],[12,3.5],[15,4],[19,4.5],[23,5],[27,5.5],[30,6],[32,6.5],[34,7],[36,7.5],[37,8],[39,8.5],[40,9]];
 const SKILL_NAMES = { l: 'Listening', r: 'Reading', w: 'Writing', s: 'Speaking', overall: 'Full Overall' };
 
-const TAG_BANK = {
-  l: [
-    'Distraktor / Ralat', 'Spelling / Plural', 'Word Limit', 'Sinonim / Parafrasa',
-    'Angka / Nama / Tanggal', 'Multiple Choice', 'Map / Diagram',
-    'Part 3 / Part 4', 'Aksen / Tempo Cepat', 'Hilang Fokus / Tertinggal'
-  ],
-  r: [
-    'TFNG / YNNG', 'Matching Headings', 'Matching Info / Fitur', 'Multiple Choice',
-    'Summary / Gap-Fill', 'Parafrasa / Vocab AWL', 'Qualifier (All/Most/Some)',
-    'Passage 3 Sulit', 'Kehabisan Waktu', 'Salah Batas Kata'
-  ],
-  w: [
-    'Task Response / Prompt', 'Task 1 Overview / Data', 'Struktur / PEEL',
-    'Cohesion / Linking', 'Grammar / Tenses', "Copula 'Be' / Preposisi",
-    'Kalimat Kompleks', 'Vocab / Kolokasi', 'Kurang Kata / Waktu', 'Typo / Ejaan CBT'
-  ],
-  s: [
-    'Fluency / Jeda (Hesitation)', 'Coherence / Discourse Markers',
-    'Part 2 (PPF / < 2 Menit)', 'Part 3 (Elaborasi Ide)',
-    'Grammar / Tenses Lisan', 'Vocab / Idiom / Kolokasi',
-    'Pronunciation / Intonasi', 'Tempo Terlalu Cepat', 'Gugup / Blank'
-  ],
-  general: [
+function getTagsFor(cat, type) {
+  const isGT = type === 'General Training';
+  if (cat === 'l') {
+    return [
+      'Distraktor / Ralat', 'Spelling / Plural', 'Word Limit', 'Sinonim / Parafrasa',
+      'Angka / Nama / Tanggal', 'Multiple Choice', 'Map / Diagram',
+      'Part 3 / Part 4', 'Aksen / Tempo Cepat', 'Hilang Fokus / Tertinggal'
+    ];
+  }
+  if (cat === 'r') {
+    return [
+      'TFNG / YNNG', 'Matching Headings', 'Matching Info / Fitur', 'Multiple Choice',
+      'Summary / Gap-Fill',
+      isGT ? 'Parafrasa / Sinonim' : 'Parafrasa / Vocab AWL',
+      'Qualifier (All/Most/Some)',
+      isGT ? 'Section 3 Teks Panjang' : 'Passage 3 Sulit',
+      'Kehabisan Waktu', 'Salah Batas Kata'
+    ];
+  }
+  if (cat === 'w') {
+    return [
+      'Task Response / Prompt',
+      isGT ? 'Task 1 Surat / Tone' : 'Task 1 Overview / Data',
+      'Struktur / PEEL', 'Cohesion / Linking', 'Grammar / Tenses',
+      "Copula 'Be' / Preposisi", 'Kalimat Kompleks', 'Vocab / Kolokasi',
+      'Kurang Kata / Waktu', 'Typo / Ejaan CBT'
+    ];
+  }
+  if (cat === 's') {
+    return [
+      'Fluency / Jeda (Hesitation)', 'Coherence / Discourse Markers',
+      'Part 2 (PPF / < 2 Menit)', 'Part 3 (Elaborasi Ide)',
+      'Grammar / Tenses Lisan', 'Vocab / Idiom / Kolokasi',
+      'Pronunciation / Intonasi', 'Tempo Terlalu Cepat', 'Gugup / Blank'
+    ];
+  }
+  return [
     'Stamina / Lelah Layar CBT', 'Kehabisan Waktu', 'Fokus Turun di Akhir',
     'Salah Baca Instruksi', 'Panik / Terburu-buru'
-  ]
-};
+  ];
+}
 
-const PLACEHOLDERS = {
-  l: 'Contoh: Salah 3 nomor di Part 3 karena terkecoh ralat pembicara dan kurang huruf "s" di Part 4...',
-  r: 'Contoh: Passage 1 & 2 lancar, tapi kehabisan waktu di Passage 3 dan ragu di soal Not Given...',
-  w: 'Contoh: Task 1 overview sudah jelas, tapi Task 2 kurang variasi kalimat kompleks & cek tense...',
-  s: 'Contoh: Part 2 baru 1,5 menit sudah kehabisan ide, perlu latihan struktur PPF & discourse markers...',
-  all: 'Contoh: Simulasi penuh 2,5 jam, mulai lelah saat masuk Writing Task 2...'
-};
+function getPlaceholder(mode, type) {
+  const isGT = type === 'General Training';
+  if (mode === 'l') return 'Contoh: Salah 3 nomor di Part 3 karena terkecoh ralat pembicara dan kurang huruf "s" di Part 4...';
+  if (mode === 'r') return isGT
+    ? 'Contoh: Section 1 & 2 cepat, tapi terkecoh soal TFNG di Section 3 teks panjang...'
+    : 'Contoh: Passage 1 & 2 lancar, tapi kehabisan waktu di Passage 3 dan ragu di soal Not Given...';
+  if (mode === 'w') return isGT
+    ? 'Contoh: Task 1 surat kurang konsisten tone formal/semi-formal, Task 2 cek tenses & kalimat kompleks...'
+    : 'Contoh: Task 1 overview sudah jelas, tapi Task 2 kurang variasi kalimat kompleks & cek tenses...';
+  if (mode === 's') return 'Contoh: Part 2 baru 1,5 menit sudah kehabisan ide, perlu latihan struktur PPF & discourse markers...';
+  return 'Contoh: Simulasi penuh 2,5 jam, mulai lelah saat masuk Writing Task 2...';
+}
 
 const KEY = 'ielts_tracker_v1';
 const CFG_KEY = 'ielts_tracker_cfg_v1';
 
 const $ = id => document.getElementById(id);
 let logs = [];
-let cfg = { target: 7.0, minSkill: 5.5, examDate: '', v3MinSkillMigrated: false };
+let cfg = { target: 7.0, minSkill: 5.5, examDate: '', defaultType: 'Academic', v3MinSkillMigrated: false };
 let inputMode = 'l';
 let allTagCat = 'general';
 let selectedTags = new Set();
 let chartMetric = 'l';
 let chartUserPicked = false;
 let histFilter = 'all';
+let histTypeFilter = 'all';
 let editingId = null;
 
 function loadStorage() {
@@ -387,6 +426,7 @@ function loadStorage() {
     cfg.v3MinSkillMigrated = true;
     saveStorage();
   }
+  if (cfg.defaultType !== 'General Training') cfg.defaultType = 'Academic';
 }
 function saveStorage() {
   try {
@@ -430,6 +470,23 @@ function sortedLogsAsc() {
     .map(t => t.x);
 }
 
+function syncTypeUI() {
+  const type = $('fType').value;
+  $('lblReading').textContent = `Reading Benar (0–40) — ${type}`;
+  $('fNote').placeholder = getPlaceholder(inputMode, type);
+  const isGT = type === 'General Training';
+  document.querySelectorAll('#refTable .col-ac').forEach(el => el.classList.toggle('col-active', !isGT));
+  document.querySelectorAll('#refTable .col-gt').forEach(el => el.classList.toggle('col-active', isGT));
+}
+
+function pruneSelectedTags() {
+  const type = $('fType').value;
+  const allowed = inputMode === 'all'
+    ? new Set(['general', 'l', 'r', 'w', 's'].flatMap(c => getTagsFor(c, type)))
+    : new Set(getTagsFor(inputMode, type));
+  selectedTags.forEach(t => { if (!allowed.has(t)) selectedTags.delete(t); });
+}
+
 function renderSelectedTagsBar() {
   const bar = $('selectedTagsBar');
   if (inputMode !== 'all' || selectedTags.size === 0) {
@@ -456,11 +513,12 @@ function renderErrorChips() {
   const box = $('errorChips');
   const subBar = $('allTagSubBar');
   const isAll = inputMode === 'all';
-  const list = isAll ? TAG_BANK[allTagCat] : TAG_BANK[inputMode];
+  const type = $('fType').value;
+  const list = getTagsFor(isAll ? allTagCat : inputMode, type);
 
   $('tagLabel').textContent = isAll
-    ? 'Tag Kelemahan Cepat — Full Mock (Ketuk untuk tambah)'
-    : `Tag Kelemahan Cepat — ${SKILL_NAMES[inputMode]} (Ketuk untuk tambah)`;
+    ? `Tag Kelemahan Cepat — Full Mock (${type})`
+    : `Tag Kelemahan Cepat — ${SKILL_NAMES[inputMode]} (${type})`;
   subBar.classList.toggle('hidden', !isAll);
   if (isAll) {
     subBar.querySelectorAll('.sub-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === allTagCat));
@@ -490,13 +548,15 @@ function setInputMode(mode) {
   $('wrapR').classList.toggle('hidden', mode !== 'r' && mode !== 'all');
   $('wrapW').classList.toggle('hidden', mode !== 'w' && mode !== 'all');
   $('wrapS').classList.toggle('hidden', mode !== 's' && mode !== 'all');
-  $('wrapType').classList.toggle('hidden', mode !== 'r' && mode !== 'all');
-  $('fNote').placeholder = PLACEHOLDERS[mode] || PLACEHOLDERS.all;
+  syncTypeUI();
+  pruneSelectedTags();
+  renderErrorChips();
+  updateLivePreview();
+}
 
-  if (mode !== 'all') {
-    const allowed = new Set(TAG_BANK[mode]);
-    selectedTags.forEach(t => { if (!allowed.has(t)) selectedTags.delete(t); });
-  }
+function onTypeChange() {
+  syncTypeUI();
+  pruneSelectedTags();
   renderErrorChips();
   updateLivePreview();
 }
@@ -682,6 +742,8 @@ function renderSkills(latestPerSkill) {
 function renderHistory() {
   const wrap = $('historyList');
   const filtered = sortedLogsAsc().reverse().filter(item => {
+    const itemType = item.type || 'Academic';
+    if (histTypeFilter !== 'all' && itemType !== histTypeFilter) return false;
     if (histFilter === 'all') return true;
     if (histFilter === 'full') return item.overall !== null;
     return item[histFilter] !== null && item[histFilter] !== undefined;
@@ -693,6 +755,7 @@ function renderHistory() {
   }
 
   wrap.innerHTML = filtered.map(item => {
+    const itemType = item.type || 'Academic';
     const filled = ['l', 'r', 'w', 's'].filter(k => item[k] !== null && item[k] !== undefined);
     let stText = '', bc = 'b-gray';
     if (item.overall !== null) {
@@ -717,7 +780,10 @@ function renderHistory() {
       <div class="log-head">
         <div>
           <b>${esc(item.source)} — ${esc(item.test)}</b>
-          <div class="log-meta">${esc(item.date)} • ${esc(item.type)}</div>
+          <div class="log-meta">
+            <span>${esc(item.date)}</span>
+            <span class="type-pill ${itemType === 'General Training' ? 'tp-gt' : 'tp-ac'}">${esc(itemType)}</span>
+          </div>
         </div>
         <div style="text-align:right">
           <span class="badge ${bc}">${stText}</span><br>
@@ -743,7 +809,9 @@ function resetForm() {
   $('editBanner').classList.remove('show');
   $('formTitle').textContent = 'Catat Latihan / Mock Test';
   $('btnSave').textContent = 'Simpan Hasil Sesi';
+  $('fType').value = cfg.defaultType || 'Academic';
   $('fLRaw').value = ''; $('fRRaw').value = ''; $('fW').value = ''; $('fS').value = ''; $('fNote').value = '';
+  syncTypeUI();
   renderErrorChips();
   updateLivePreview();
 }
@@ -787,8 +855,10 @@ function init() {
   populateBandSelect($('fW'));
   populateBandSelect($('fS'));
   $('fDate').value = new Date().toISOString().slice(0, 10);
+  $('fType').value = cfg.defaultType || 'Academic';
   $('sTarget').value = String(cfg.target);
   $('sMinSkill').value = String(cfg.minSkill);
+  $('sDefaultType').value = cfg.defaultType || 'Academic';
   $('sExamDate').value = cfg.examDate || '';
 
   document.querySelectorAll('.tab').forEach(btn => {
@@ -828,12 +898,35 @@ function init() {
     });
   });
 
-  ['fType', 'fLRaw', 'fRRaw', 'fW', 'fS'].forEach(id => $(id).addEventListener('input', updateLivePreview));
-  ['sTarget', 'sMinSkill', 'sExamDate'].forEach(id => $(id).addEventListener('change', () => {
+  document.querySelectorAll('#histTypeBar .sub-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      histTypeFilter = btn.dataset.ht;
+      document.querySelectorAll('#histTypeBar .sub-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderHistory();
+    });
+  });
+
+  $('fType').addEventListener('change', onTypeChange);
+  ['fLRaw', 'fRRaw'].forEach(id => $(id).addEventListener('input', updateLivePreview));
+  ['fW', 'fS'].forEach(id => {
+    $(id).addEventListener('change', updateLivePreview);
+    $(id).addEventListener('input', updateLivePreview);
+  });
+
+  ['sTarget', 'sMinSkill', 'sDefaultType', 'sExamDate'].forEach(id => $(id).addEventListener('change', () => {
     cfg.target = Number($('sTarget').value);
     cfg.minSkill = Number($('sMinSkill').value);
+    cfg.defaultType = $('sDefaultType').value;
     cfg.examDate = $('sExamDate').value;
-    saveStorage(); updateLivePreview(); renderAll(); showToast('Target diperbarui');
+    saveStorage();
+    if (!editingId) {
+      $('fType').value = cfg.defaultType;
+      onTypeChange();
+    } else {
+      updateLivePreview();
+    }
+    renderAll();
+    showToast('Pengaturan diperbarui');
   }));
 
   $('btnCancelEdit').addEventListener('click', resetForm);
@@ -885,7 +978,7 @@ function init() {
     if (!logs.length) { showToast('Belum ada data untuk diekspor'); return; }
     const head = ['Tanggal','Sumber','Test','Jenis Tes','L Raw','L Band','R Raw','R Band','Writing','Speaking','Overall','Catatan'];
     const csvEsc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
-    const rows = sortedLogsAsc().map(x => [x.date, x.source, x.test, x.type, x.lRaw, x.l ?? '', x.rRaw, x.r ?? '', x.w ?? '', x.s ?? '', x.overall ?? '', x.note].map(csvEsc).join(','));
+    const rows = sortedLogsAsc().map(x => [x.date, x.source, x.test, x.type || 'Academic', x.lRaw, x.l ?? '', x.rRaw, x.r ?? '', x.w ?? '', x.s ?? '', x.overall ?? '', x.note].map(csvEsc).join(','));
     const blob = new Blob(['\uFEFF' + head.join(',') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'IELTS_Mock_Tracker.csv'; a.click();
     showToast('File Excel (.csv) diunduh');
@@ -907,11 +1000,15 @@ function init() {
           logs = data.logs;
           if (data.cfg) {
             cfg = Object.assign(cfg, data.cfg);
+            if (cfg.defaultType !== 'General Training') cfg.defaultType = 'Academic';
             $('sTarget').value = String(cfg.target);
             $('sMinSkill').value = String(cfg.minSkill);
+            $('sDefaultType').value = cfg.defaultType;
             $('sExamDate').value = cfg.examDate || '';
+            if (!editingId) $('fType').value = cfg.defaultType;
           }
-          saveStorage(); updateLivePreview(); renderAll(); showToast('Backup berhasil dipulihkan!');
+          saveStorage(); syncTypeUI(); renderErrorChips(); updateLivePreview(); renderAll();
+          showToast('Backup berhasil dipulihkan!');
         } else { showToast('Format file backup tidak valid'); }
       } catch { showToast('Gagal membaca file JSON'); }
     };
